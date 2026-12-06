@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Decants Grife — Alta Perfumaria Fracionada</title>
+  <title>Decants Grife — Fragrâncias Icônicas Fracionadas</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- LZ-String Compression for Shareable Catalog URLs -->
@@ -37,8 +37,8 @@
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           boxShadow: {
-            'champagne-glow': '0 0 28px rgba(184, 151, 88, 0.10)',
-            'champagne-hover': '0 14px 34px -8px rgba(184, 151, 88, 0.18)',
+            'champagne-glow': '0 0 28px rgba(184, 151, 88, 0.12)',
+            'champagne-hover': '0 14px 34px -8px rgba(184, 151, 88, 0.20)',
           }
         }
       }
@@ -96,6 +96,37 @@
       scrollbar-width: none;
     }
 
+    .cat-pill {
+      background-color: #0F0F0F;
+      color: #A8A29E;
+      border: 1px solid rgba(184, 151, 88, 0.18);
+    }
+    .cat-pill:hover {
+      border-color: rgba(184, 151, 88, 0.45);
+      color: #E2CFA6;
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #C9AB70 0%, #B89758 50%, #997B43 100%);
+      color: #070707;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .gen-pill {
+      background-color: #0F0F0F;
+      color: #A8A29E;
+      border: 1px solid rgba(184, 151, 88, 0.15);
+    }
+    .gen-pill:hover {
+      border-color: rgba(184, 151, 88, 0.4);
+      color: #F2EFE9;
+    }
+    .gen-pill.active {
+      background-color: rgba(184, 151, 88, 0.16);
+      color: #E2CFA6;
+      border-color: rgba(184, 151, 88, 0.55);
+    }
+
     @keyframes subtle-pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.55; }
@@ -140,7 +171,7 @@
                     <stop offset="100%" stop-color="#7D6334"/>
                   </linearGradient>
                 </defs>
-                <!-- Delicate Crown -->
+                <!-- Minimalist Crown -->
                 <path d="M33 25 L39 15 L50 22 L61 15 L67 25 Z" fill="url(#dgChampagne)"/>
                 <circle cx="39" cy="13" r="1.7" fill="#E8D7B2"/>
                 <circle cx="50" cy="11" r="2" fill="#E8D7B2"/>
@@ -265,13 +296,13 @@
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/20 text-champagne-light text-[11px] tracking-wider uppercase font-medium mb-2.5">
           <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
-          Curadoria Oficial de Splits
+          Decants Grife em parceria com Parfums Selection
         </div>
         <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ivory tracking-wide leading-tight">
-          Alta perfumaria em <span class="champagne-gradient-text italic">frações sob medida</span>
+          Fragrâncias icônicas em <span class="champagne-gradient-text italic">sua essência mais pura</span>
         </h2>
         <p class="text-stone-400 text-xs sm:text-sm mt-1.5 max-w-2xl font-light leading-relaxed">
-          Envase artesanal estéril diretamente dos frascos originais lacrados, disponível nas volumetrias de <strong class="text-stone-200 font-medium">2 ml, 3 ml, 5 ml, 10 ml e 15 ml</strong>.
+          Envase artesanal de precisão diretamente dos frascos originais lacrados, disponível nas volumetrias de <strong class="text-stone-200 font-medium">2 ml, 3 ml, 5 ml, 10 ml e 15 ml</strong>.
         </p>
       </div>
       <div class="flex items-center gap-3 text-xs text-stone-400 shrink-0">
@@ -288,34 +319,39 @@
       <!-- Primary Filter: Categories -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
         <span class="text-[11px] text-stone-500 uppercase tracking-[0.2em] font-medium mr-1 shrink-0">Linha:</span>
-        <button onclick="setCategoryFilter('Todos')" data-cat="Todos" class="cat-pill active px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
+        <button type="button" onclick="setCategoryFilter('Todos')" data-cat="Todos" class="cat-pill active px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
           Todos
         </button>
-        <button onclick="setCategoryFilter('Árabe')" data-cat="Árabe" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
+        <button type="button" onclick="setCategoryFilter('Árabe')" data-cat="Árabe" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
           Árabe
         </button>
-        <button onclick="setCategoryFilter('Designer')" data-cat="Designer" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
+        <button type="button" onclick="setCategoryFilter('Designer')" data-cat="Designer" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
           Designer
         </button>
-        <button onclick="setCategoryFilter('Nicho & Inspirados')" data-cat="Nicho & Inspirados" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
+        <button type="button" onclick="setCategoryFilter('Nicho & Inspirados')" data-cat="Nicho & Inspirados" class="cat-pill px-4 py-2 rounded-full text-xs font-medium tracking-wide transition shrink-0 min-h-[36px]">
           Nicho & Inspirados
         </button>
       </div>
 
-      <!-- Secondary Filter: Gender -->
+      <!-- Secondary Filter: Gender & Availability -->
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[11px] text-stone-500 uppercase tracking-[0.2em] font-medium mr-1">Perfil:</span>
-        <button onclick="setGenderFilter('Todos')" data-gen="Todos" class="gen-pill active px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
+        <button type="button" onclick="setGenderFilter('Todos')" data-gen="Todos" class="gen-pill active px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
           Todos
         </button>
-        <button onclick="setGenderFilter('Masculino')" data-gen="Masculino" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
+        <button type="button" onclick="setGenderFilter('Masculino')" data-gen="Masculino" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
           Masculino
         </button>
-        <button onclick="setGenderFilter('Feminino')" data-gen="Feminino" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
+        <button type="button" onclick="setGenderFilter('Feminino')" data-gen="Feminino" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
           Feminino
         </button>
-        <button onclick="setGenderFilter('Unissex')" data-gen="Unissex" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
+        <button type="button" onclick="setGenderFilter('Unissex')" data-gen="Unissex" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px]">
           Unissex
+        </button>
+
+        <button type="button" id="avail-filter-btn" onclick="toggleAvailabilityFilter()" class="gen-pill px-3 py-1.5 rounded-lg text-xs font-medium transition min-h-[34px] inline-flex items-center gap-1.5 ml-1">
+          <i class="fa-solid fa-droplet text-[10px] text-champagne"></i>
+          <span>Somente Disponíveis</span>
         </button>
       </div>
     </div>
@@ -327,7 +363,7 @@
       </div>
       <h3 class="font-display text-2xl font-semibold text-ivory">Nenhuma fragrância encontrada</h3>
       <p class="text-stone-400 text-xs sm:text-sm mt-1 max-w-md mx-auto font-light">Não encontramos nenhum rótulo com os filtros ou termos pesquisados.</p>
-      <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl champagne-gradient-bg text-obsidian text-xs font-semibold tracking-wide hover:brightness-105 transition">
+      <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl champagne-gradient-bg text-obsidian text-xs font-semibold tracking-wide hover:brightness-105 transition">
         Limpar Filtros
       </button>
     </div>
@@ -364,7 +400,7 @@
         </a>
         <a 
           id="footer-support-link"
-          href="https://wa.me/5531999999999"
+          href="https://wa.me/5531992196656?text=Ol%C3%A1%2C%20Decants%20Grife!%20Gostaria%20de%20atendimento."
           target="_blank"
           rel="noopener noreferrer"
           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-carbon hairline-border text-champagne-light font-medium text-xs sm:text-sm hover:bg-champagne/10 transition min-h-[48px]"
@@ -420,7 +456,7 @@
   </a>
 
   <!-- Floating Cart Pill (Bottom Right - Hidden when empty) -->
-  <button id="floating-cart-btn" onclick="toggleCartDrawer()" class="hidden fixed bottom-5 right-5 z-40 flex items-center gap-3 px-5 py-3.5 rounded-2xl champagne-gradient-bg text-obsidian font-semibold shadow-[0_12px_35px_rgba(0,0,0,0.65)] hover:scale-[1.03] transition-transform duration-200">
+  <button type="button" id="floating-cart-btn" onclick="toggleCartDrawer()" class="hidden fixed bottom-5 right-5 z-40 flex items-center gap-3 px-5 py-3.5 rounded-2xl champagne-gradient-bg text-obsidian font-semibold shadow-[0_12px_35px_rgba(0,0,0,0.65)] hover:scale-[1.03] transition-transform duration-200">
     <div class="relative">
       <i class="fa-solid fa-bag-shopping text-base"></i>
       <span id="floating-cart-count" class="absolute -top-2 -right-2.5 w-5 h-5 rounded-full bg-obsidian text-champagne-light text-[10px] font-bold flex items-center justify-center border border-champagne/50">0</span>
@@ -444,7 +480,7 @@
           <p class="text-[11px] text-stone-400 font-light">Revise suas frações e finalize via PIX ou WhatsApp</p>
         </div>
       </div>
-      <button onclick="toggleCartDrawer()" class="w-10 h-10 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
+      <button type="button" onclick="toggleCartDrawer()" class="w-10 h-10 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -487,7 +523,7 @@
       </div>
 
       <div>
-        <input type="text" id="customer-name-input" placeholder="Seu nome para identificação do pedido (opcional)" class="w-full bg-carbon border border-champagne/20 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-stone-500 focus:outline-none focus:border-champagne">
+        <input type="text" id="customer-name-input" oninput="updateCartUI()" placeholder="Seu nome para identificação do pedido (opcional)" class="w-full bg-carbon border border-champagne/20 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-stone-500 focus:outline-none focus:border-champagne">
       </div>
 
       <div class="flex gap-2">
@@ -496,10 +532,10 @@
         </button>
         <a 
           id="checkout-whatsapp-link"
-          href="https://wa.me/5531999999999"
+          href="https://wa.me/5531992196656"
           target="_blank"
           rel="noopener noreferrer"
-          onclick="checkoutCartWhatsApp(event)" 
+          onclick="return checkoutCartWhatsApp(event)" 
           class="flex-1 py-3 px-4 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 hover:brightness-105 transition shadow-champagne-glow min-h-[44px]"
         >
           <i class="fa-brands fa-whatsapp text-base"></i>
@@ -524,7 +560,7 @@
             <p class="text-[11px] text-stone-400">Chave oficial Decants Grife</p>
           </div>
         </div>
-        <button onclick="closePixModal()" class="w-9 h-9 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
+        <button type="button" onclick="closePixModal()" class="w-9 h-9 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -543,7 +579,7 @@
             <span class="block text-[10px] uppercase tracking-wider text-stone-500 mb-1.5">Chave PIX Oficial:</span>
             <div class="flex items-center gap-2 bg-carbon p-2.5 rounded-lg border border-champagne/25">
               <code id="modal-pix-key" class="flex-1 text-xs text-champagne-light font-mono break-all select-all">68610750000119</code>
-              <button onclick="copyPixKey()" class="px-3 py-2 rounded-lg champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition shrink-0">
+              <button type="button" onclick="copyPixKey()" class="px-3 py-2 rounded-lg champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition shrink-0">
                 Copiar Chave
               </button>
             </div>
@@ -560,7 +596,7 @@
         </button>
         <a 
           id="modal-pix-receipt-link"
-          href="https://wa.me/5531999999999"
+          href="https://wa.me/5531992196656?text=Ol%C3%A1%2C%20Decants%20Grife!%20Segue%20o%20comprovante%20do%20pagamento%20via%20PIX."
           target="_blank"
           rel="noopener noreferrer"
           class="flex-1 py-2.5 rounded-xl champagne-gradient-bg text-obsidian text-xs font-semibold hover:brightness-105 transition flex items-center justify-center gap-1.5"
@@ -693,11 +729,11 @@
             <i class="fa-solid fa-file-code"></i>
             <span>Baixar index.html com Valores Fixos no Código</span>
           </button>
-          <button onclick="logoutAdmin()" title="Bloquear Painel" class="px-3 py-2 rounded-xl bg-graphite text-stone-400 hover:text-champagne text-xs font-medium transition flex items-center gap-1.5">
+          <button type="button" onclick="logoutAdmin()" title="Bloquear Painel" class="px-3 py-2 rounded-xl bg-graphite text-stone-400 hover:text-champagne text-xs font-medium transition flex items-center gap-1.5">
             <i class="fa-solid fa-lock"></i>
             <span class="hidden sm:inline">Bloquear</span>
           </button>
-          <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
+          <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-graphite text-stone-400 hover:text-champagne flex items-center justify-center transition">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
@@ -705,15 +741,15 @@
 
       <!-- Navigation Tabs -->
       <div class="flex border-b border-champagne/20 bg-[#0A0908] px-3 sm:px-4 overflow-x-auto no-scrollbar">
-        <button onclick="switchAdminTab('pricing')" id="tab-btn-pricing" class="admin-tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-champagne text-champagne-light whitespace-nowrap flex items-center gap-2">
+        <button type="button" onclick="switchAdminTab('pricing')" id="tab-btn-pricing" class="admin-tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-champagne text-champagne-light whitespace-nowrap flex items-center gap-2">
           <i class="fa-solid fa-flask"></i>
           <span>1. Estoque, Compra & Frações (2, 3, 5, 10, 15 ml)</span>
         </button>
-        <button onclick="switchAdminTab('rules')" id="tab-btn-rules" class="admin-tab-btn px-4 py-3 text-xs font-medium border-b-2 border-transparent text-stone-400 hover:text-stone-200 whitespace-nowrap flex items-center gap-2">
+        <button type="button" onclick="switchAdminTab('rules')" id="tab-btn-rules" class="admin-tab-btn px-4 py-3 text-xs font-medium border-b-2 border-transparent text-stone-400 hover:text-stone-200 whitespace-nowrap flex items-center gap-2">
           <i class="fa-solid fa-sliders"></i>
           <span>2. Regras de Precificação Fracionada</span>
         </button>
-        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-3 text-xs font-medium border-b-2 border-transparent text-stone-400 hover:text-stone-200 whitespace-nowrap flex items-center gap-2">
+        <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-3 text-xs font-medium border-b-2 border-transparent text-stone-400 hover:text-stone-200 whitespace-nowrap flex items-center gap-2">
           <i class="fa-solid fa-building-shield"></i>
           <span>3. PIX, CNPJ, Grupo VIP & Backup</span>
         </button>
@@ -741,7 +777,7 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <div id="admin-pricing-stats" class="text-xs text-stone-400 bg-obsidian px-3 py-2 rounded-lg border border-champagne/15"></div>
-            <button onclick="toggleNewPerfumeForm()" class="px-3.5 py-2 rounded-lg champagne-gradient-bg text-obsidian font-semibold text-xs flex items-center gap-1.5 hover:brightness-105 transition">
+            <button type="button" onclick="toggleNewPerfumeForm()" class="px-3.5 py-2 rounded-lg champagne-gradient-bg text-obsidian font-semibold text-xs flex items-center gap-1.5 hover:brightness-105 transition">
               <i class="fa-solid fa-plus"></i>
               <span>Novo Perfume</span>
             </button>
@@ -752,7 +788,7 @@
         <div id="new-perfume-panel" class="hidden p-4 bg-[#12100C] border-b border-champagne/25">
           <div class="flex items-center justify-between mb-3">
             <h4 class="font-display text-sm font-semibold text-champagne uppercase tracking-wider">Adicionar Novo Rótulo ao Acervo</h4>
-            <button onclick="toggleNewPerfumeForm()" class="text-stone-400 hover:text-champagne text-xs"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="toggleNewPerfumeForm()" class="text-stone-400 hover:text-champagne text-xs"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <form onsubmit="addNewPerfume(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
             <input type="text" id="new-brand" placeholder="Marca (ex: Lattafa)" required class="bg-obsidian border border-champagne/20 rounded-lg px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
@@ -795,45 +831,45 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
               <div>
                 <label class="block text-[11px] font-medium text-stone-300 mb-1">Insumo 2 ml (R$)</label>
-                <input type="number" id="rule-supply-2" min="0" step="0.10" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-supply-2" min="0" step="0.10" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-stone-300 mb-1">Insumo 3 ml (R$)</label>
-                <input type="number" id="rule-supply-3" min="0" step="0.10" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-supply-3" min="0" step="0.10" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-stone-300 mb-1">Insumo 5 ml (R$)</label>
-                <input type="number" id="rule-supply-5" min="0" step="0.10" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-supply-5" min="0" step="0.10" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-stone-300 mb-1">Insumo 10 ml (R$)</label>
-                <input type="number" id="rule-supply-10" min="0" step="0.10" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-supply-10" min="0" step="0.10" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-stone-300 mb-1">Insumo 15 ml (R$)</label>
-                <input type="number" id="rule-supply-15" min="0" step="0.10" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-supply-15" min="0" step="0.10" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:border-champagne focus:outline-none">
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-champagne/15">
               <div>
                 <label class="block text-xs font-medium text-stone-300 mb-1">Multiplicador de Margem (ex: 2.0 = 100% sobre custo)</label>
-                <input type="number" id="rule-multiplier" min="1" step="0.05" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-multiplier" min="1" step="0.05" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-stone-300 mb-1">Piso Mínimo Geral de Venda (R$)</label>
-                <input type="number" id="rule-min-price" min="0" step="1" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
+                <input type="number" id="rule-min-price" min="0" step="1" oninput="renderRulesPreview()" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-champagne/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input type="checkbox" id="rule-round-90" class="w-4 h-4 accent-[#B89758] rounded">
+                <input type="checkbox" id="rule-round-90" onchange="renderRulesPreview()" class="w-4 h-4 accent-[#B89758] rounded">
                 <span class="text-xs text-stone-200">Arredondamento comercial (terminar em <strong>,90</strong>)</span>
               </label>
 
-              <button onclick="applyPricingRules()" class="px-5 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition shrink-0">
+              <button type="button" onclick="applyPricingRules()" class="px-5 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition shrink-0">
                 Aplicar e Recalcular Todas as Frações
               </button>
             </div>
@@ -892,16 +928,16 @@
 
           <!-- WhatsApp & Admin Security -->
           <div class="bg-obsidian border border-champagne/20 rounded-2xl p-5 space-y-4">
-            <h4 class="font-display font-semibold text-base text-champagne-light uppercase tracking-wider">WhatsApp, Grupo VIP & Senha</h4>
+            <h4 class="font-display font-semibold text-base text-champagne-light uppercase tracking-wider">WhatsApp Oficial, Grupo VIP & Senha</h4>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-medium text-stone-300 mb-1">WhatsApp de Pedidos (DDI + DDD + Número)</label>
-                <input type="text" id="admin-whatsapp-number" placeholder="5531999999999" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
+                <label class="block text-xs font-medium text-stone-300 mb-1">WhatsApp Oficial de Pedidos (DDI + DDD + Número)</label>
+                <input type="text" id="admin-whatsapp-number" placeholder="5531992196656" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
               </div>
 
               <div>
-                <label class="block text-xs font-medium text-stone-300 mb-1">Link do Grupo VIP WhatsApp</label>
+                <label class="block text-xs font-medium text-stone-300 mb-1">Link Direto do Grupo VIP WhatsApp</label>
                 <input type="text" id="admin-vip-link" placeholder="https://chat.whatsapp.com/KDFLquFGmGb9CQxWqhGQPp" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
               </div>
 
@@ -934,8 +970,8 @@
 
             <div class="bg-carbon/90 border border-champagne/15 rounded-xl p-3.5 text-[11px] text-stone-400 space-y-1 leading-relaxed font-light">
               <p><strong class="text-champagne-light font-medium">1.</strong> No Console do Firebase do seu projeto, acesse <em>Criação → Realtime Database</em> e copie a URL do banco (ex: <code class="text-stone-300">https://seu-projeto-default-rtdb.firebaseio.com</code>).</p>
-              <p><strong class="text-champagne-light font-medium">2.</strong> Na aba <em>Regras</em> do Realtime Database, defina <code class="text-stone-300">".read": true, ".write": true</code> (ou restrinja a gravação) e cole a URL acima.</p>
-              <p><strong class="text-champagne-light font-medium">3.</strong> Sempre que você salvar preços, abater vendas ou repor estoque, o sistema envia um <code class="text-stone-300">PUT</code> automático e qualquer cliente que abrir o link limpo do site recebe os preços atualizados na hora!</p>
+              <p><strong class="text-champagne-light font-medium">2.</strong> Na aba <em>Regras</em> do Realtime Database, defina <code class="text-stone-300">".read": true, ".write": true</code> e cole a URL acima.</p>
+              <p><strong class="text-champagne-light font-medium">3.</strong> Sempre que você salvar preços, abater vendas ou repor estoque, o sistema sincroniza automaticamente na nuvem e qualquer cliente que abrir o link limpo recebe os preços atualizados na hora.</p>
             </div>
 
             <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
@@ -944,7 +980,7 @@
                 <span>Forçar Sincronização na Nuvem Agora</span>
               </button>
 
-              <button onclick="saveStoreSettings()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
+              <button type="button" onclick="saveStoreSettings()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
                 Salvar Todas as Configurações
               </button>
             </div>
@@ -968,7 +1004,7 @@
                 <span>Copiar Link Direto (Com Preços & Estoque)</span>
               </button>
 
-              <button onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-carbon border border-champagne/30 text-champagne-light text-xs font-semibold hover:bg-champagne/10 transition flex items-center gap-2">
+              <button type="button" onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-carbon border border-champagne/30 text-champagne-light text-xs font-semibold hover:bg-champagne/10 transition flex items-center gap-2">
                 <i class="fa-solid fa-download"></i>
                 <span>Exportar Backup (.JSON)</span>
               </button>
@@ -979,8 +1015,8 @@
                 <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importCatalogJSON(event)">
               </label>
 
-              <button onclick="resetAllPricesToBlank()" class="px-4 py-2.5 rounded-xl bg-red-950/35 border border-red-500/25 text-red-300 text-xs font-medium hover:bg-red-950/60 transition sm:ml-auto">
-                Zerar Todos os Valores
+              <button type="button" onclick="resetAllPricesToDefault()" class="px-4 py-2.5 rounded-xl bg-red-950/35 border border-red-500/25 text-red-300 text-xs font-medium hover:bg-red-950/60 transition sm:ml-auto">
+                Restaurar Valores Padrão
               </button>
             </div>
           </div>
@@ -996,7 +1032,7 @@
             <i class="fa-solid fa-file-code"></i>
             <span>Baixar index.html Fixo</span>
           </button>
-          <button onclick="closeAdminModal()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
+          <button type="button" onclick="closeAdminModal()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
             Concluir
           </button>
         </div>
@@ -1009,10 +1045,13 @@
     // 1. INITIAL CONFIGURATION & 36-PERFUME CATALOG (PRE-PRICED BY DEFAULT)
     // =========================================================================
     const FRACTIONS = [2, 3, 5, 10, 15];
+    const OFFICIAL_WHATSAPP_NUMBER = "5531992196656";
+    const DIRECT_GROUP_INVITE_LINK = "https://chat.whatsapp.com/KDFLquFGmGb9CQxWqhGQPp";
 
     /*__DEFAULT_STATE_START__*/
     const DEFAULT_CONFIG = {
-      whatsappNumber: "5531999999999",
+      whatsappNumber: "5531992196656",
+      groupLink: "https://chat.whatsapp.com/KDFLquFGmGb9CQxWqhGQPp",
       vipGroupLink: "https://chat.whatsapp.com/KDFLquFGmGb9CQxWqhGQPp",
       adminPassword: "admin123",
       companyName: "Decants Grife",
@@ -1034,245 +1073,97 @@
     };
 
     const DEFAULT_PERFUMES = [
-      { id: 1, brand: "Lattafa", name: "ASAD", category: "Árabe", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Baunilha, tabaco, pimenta preta, âmbar, especiado quente" },
-      { id: 2, brand: "Al Haramain", name: "Royal Amber", category: "Árabe", gender: "Unissex", bottlePrice: 349.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Âmbar, melão, abacaxi, baunilha, almíscar, frutado luxuoso" },
-      { id: 3, brand: "Mawwal Arabia", name: "Malék", category: "Árabe", gender: "Masculino", bottlePrice: 249.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado, especiarias árabes, âmbar, sofisticado" },
-      { id: 4, brand: "Al Wataniah", name: "Attar Al Wesal", category: "Árabe", gender: "Masculino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Pera, lavanda, hortelã, baunilha, canela, estilo Ultra Male" },
-      { id: 5, brand: "Mawwal Arabia", name: "Basir Dreams", category: "Árabe", gender: "Masculino", bottlePrice: 239.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Fresco amadeirado, cítrico, aromático moderno" },
-      { id: 6, brand: "Calvin Klein", name: "CK IN2U For Him", category: "Designer", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão, folha de tomate, cacau, vetiver, fresco urbano" },
-      { id: 7, brand: "Nautica", name: "Nautica Blue", category: "Designer", gender: "Masculino", bottlePrice: 159.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aquático, abacaxi, bergamota, sândalo, dia a dia" },
-      { id: 8, brand: "Jacques Bogart", name: "Silver Scent Intense", category: "Designer", gender: "Masculino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Flor de laranjeira, uva, fava tonka, oud, balada intenso" },
-      { id: 9, brand: "Armaf", name: "Club de Nuit Intense Man", category: "Árabe", gender: "Masculino", bottlePrice: 279.90, remainingMl: 105, totalMl: 105, soldMl: 0, customPrices: {}, notes: "Limão siciliano, abacaxi, bétula esfumaçada, estilo Aventus" },
-      { id: 10, brand: "Ard Al Zaafaran", name: "Miami Blue", category: "Árabe", gender: "Masculino", bottlePrice: 179.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Fresco marinho, cítrico vibrante, verão" },
-      { id: 11, brand: "Antonio Banderas", name: "The Secret", category: "Designer", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, hortelã, couro, maçã, sedutor noturno" },
-      { id: 12, brand: "Dolce & Gabbana", name: "Light Blue", category: "Designer", gender: "Feminino", bottlePrice: 449.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão siciliano, maçã verde, cedro, fresco mediterrâneo" },
-      { id: 13, brand: "Montblanc", name: "Legend", category: "Designer", gender: "Masculino", bottlePrice: 369.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Lavanda, abacaxi, musgo de carvalho, fava tonka, assinatura" },
-      { id: 14, brand: "Lab 8 Niche", name: "Effervescent", category: "Nicho & Inspirados", gender: "Unissex", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Cítrico efervescente, gengibre, âmbar, alta fixação" },
-      { id: 15, brand: "Lab 8 Niche", name: "Jobs Intense", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado intenso, especiarias nobres, elegante" },
-      { id: 16, brand: "Lab 8 Niche", name: "Dom 8 Homme", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Íris, couro, amadeirado sofisticado, assinatura executiva" },
-      { id: 17, brand: "Afnan", name: "9PM", category: "Árabe", gender: "Masculino", bottlePrice: 259.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã, canela, baunilha, fava tonka, doce noturno" },
-      { id: 18, brand: "Nautica", name: "Nautica Voyage", category: "Designer", gender: "Masculino", bottlePrice: 179.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã verde, folhas verdes, lótus, almíscar, fresco limpo" },
-      { id: 19, brand: "Al Wataniah", name: "Sabah Al Ward", category: "Árabe", gender: "Feminino", bottlePrice: 199.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Flor de laranjeira, cacau, baunilha, pimenta rosa, envolvente" },
-      { id: 20, brand: "Animale", name: "Animale For Men", category: "Designer", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Mel, tabaco, abacaxi, couro, clássico marcante" },
-      { id: 21, brand: "Lattafa", name: "Khamrah", category: "Árabe", gender: "Unissex", bottlePrice: 269.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, tâmara, pralinê, baunilha, licoroso gourmand" },
-      { id: 22, brand: "Lattafa", name: "Ameerat Al Arab", category: "Árabe", gender: "Feminino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Uva, morango, almíscar branco, jasmim, floral frutado" },
-      { id: 23, brand: "Lattafa", name: "Asad Elixir", category: "Árabe", gender: "Masculino", bottlePrice: 259.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Especiarias intensas, âmbar resinoso, baunilha escura" },
-      { id: 24, brand: "Lattafa", name: "Yara", category: "Árabe", gender: "Feminino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Orquídea, baunilha cremosa, frutas tropicais, talcado doce" },
-      { id: 25, brand: "Makharten", name: "Makharten", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado oriental, especiado quente, presença" },
-      { id: 26, brand: "Envoi", name: "Envoi", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aromático amadeirado, caramelo suave, vetiver" },
-      { id: 27, brand: "Dolce & Gabbana", name: "The One", category: "Designer", gender: "Masculino", bottlePrice: 489.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Âmbar, tabaco, gengibre, cardamomo, encontro romântico" },
-      { id: 28, brand: "Dior", name: "Sauvage", category: "Designer", gender: "Masculino", bottlePrice: 649.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Bergamota da Calábria, ambroxan, pimenta, versátil campeão" },
-      { id: 29, brand: "Dolce & Gabbana", name: "Devotion", category: "Designer", gender: "Feminino", bottlePrice: 529.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão cristalizado, flor de laranjeira, baunilha de Madagascar" },
-      { id: 30, brand: "French Avenue", name: "Liquid Brun", category: "Árabe", gender: "Masculino", bottlePrice: 329.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, baunilha Bourbon, pralinê, cardamomo, estilo Althaïr" },
-      { id: 31, brand: "Bidaya", name: "Bidaya Gris", category: "Árabe", gender: "Unissex", bottlePrice: 239.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Chá preto, figo, cardamomo, sândalo, estilo Gris Charnel" },
-      { id: 32, brand: "The Command", name: "The Command", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado aromático, especiarias frescas, masculino" },
-      { id: 33, brand: "Noble Vetiver", name: "Noble Vetiver", category: "Árabe", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Vetiver nobre, pimenta, bergamota, couro fino, clássico" },
-      { id: 34, brand: "Rasasi", name: "Hawas Kobra", category: "Árabe", gender: "Masculino", bottlePrice: 319.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aquático especiado, ameixa, âmbar cinzento, alta projeção" },
-      { id: 35, brand: "Scuderia Ferrari", name: "Ferrari Black", category: "Designer", gender: "Masculino", bottlePrice: 199.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã vermelha, ameixa, canela, baunilha, clássico versátil" },
-      { id: 36, brand: "Paco Rabanne", name: "1 Million", category: "Designer", gender: "Masculino", bottlePrice: 469.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Mandarina, canela, couro, âmbar, icônico noturno" }
+      { id: 1, brand: "Lattafa", name: "Asad", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 230.00, manualPrices: {}, notes: "Pimenta Preta, Tabaco, Abacaxi, Baunilha e Âmbar" },
+      { id: 2, brand: "Al Haramain", name: "Amber Oud Royal Amber", category: "Árabe", gender: "Unissex", capacityMl: 60, remainingMl: 60, soldMl: 0, totalBottlePrice: 340.00, manualPrices: {}, notes: "Bergamota, Notas Verdes, Melão, Abacaxi e Âmbar" },
+      { id: 3, brand: "Mawwal Arabia", name: "Malék", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 260.00, manualPrices: {}, notes: "Especiarias Nobres, Madeiras Secas e Âmbar Quente" },
+      { id: 4, brand: "Al Wataniah", name: "Attar Al Wesal", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 210.00, manualPrices: {}, notes: "Lavanda, Hortelã, Pera, Canela e Baunilha Negra" },
+      { id: 5, brand: "Mawwal Arabia", name: "Basir Dreams", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 250.00, manualPrices: {}, notes: "Cítricos Frescos, Cedro, Almíscar Branco e Âmbar" },
+      { id: 6, brand: "Calvin Klein", name: "CK IN2U For Him", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 220.00, manualPrices: {}, notes: "Limão Siciliano, Folha de Tomate, Cacau e Vetiver" },
+      { id: 7, brand: "Nautica", name: "Blue", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 170.00, manualPrices: {}, notes: "Abacaxi, Bergamota, Vitória-Régia, Cedro e Sândalo" },
+      { id: 8, brand: "Jacques Bogart", name: "Silver Scent Intense", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 190.00, manualPrices: {}, notes: "Flor de Laranjeira, Noz-moscada, Fava Tonka e Oud" },
+      { id: 9, brand: "Armaf", name: "Club de Nuit Intense Man", category: "Árabe", gender: "Masculino", capacityMl: 105, remainingMl: 105, soldMl: 0, totalBottlePrice: 270.00, manualPrices: {}, notes: "Limão, Abacaxi, Bétula Esfumaçada, Almíscar e Âmbar Cinzento" },
+      { id: 10, brand: "Ard Al Zaafaran", name: "Miami Blue", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 200.00, manualPrices: {}, notes: "Notas Aquáticas, Cítricos Vibrantes, Lavanda e Âmbar" },
+      { id: 11, brand: "Antonio Banderas", name: "The Secret", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 180.00, manualPrices: {}, notes: "Hortelã, Toranja, Canela, Pimenta e Couro" },
+      { id: 12, brand: "Dolce & Gabbana", name: "Light Blue", category: "Designer", gender: "Feminino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 440.00, manualPrices: {}, notes: "Limão Siciliano, Maçã Verde, Bambu, Rosa Branca e Cedro" },
+      { id: 13, brand: "Montblanc", name: "Legend", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 360.00, manualPrices: {}, notes: "Lavanda, Abacaxi, Bergamota, Maçã Vermelha e Fava Tonka" },
+      { id: 14, brand: "Lab 8", name: "Effervescent", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 190.00, manualPrices: {}, notes: "Cítricos Efervescentes, Gengibre, Chá Verde e Madeiras Limpas" },
+      { id: 15, brand: "Lab 8", name: "Jobs Intense", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 195.00, manualPrices: {}, notes: "Bergamota, Maçã, Madeiras Nobres, Âmbar e Almíscar" },
+      { id: 16, brand: "Lab 8", name: "Dom 8 Homme", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 195.00, manualPrices: {}, notes: "Íris Nobre, Cacau, Cardamomo, Couro e Vetiver" },
+      { id: 17, brand: "Afnan", name: "9PM", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 260.00, manualPrices: {}, notes: "Maçã, Canela, Lavanda Silvestre, Baunilha e Fava Tonka" },
+      { id: 18, brand: "Nautica", name: "Voyage", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 175.00, manualPrices: {}, notes: "Folhas Verdes, Maçã, Lótus, Cedro e Almíscar" },
+      { id: 19, brand: "Al Wataniah", name: "Sabah Al Ward", category: "Árabe", gender: "Feminino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 215.00, manualPrices: {}, notes: "Pimenta Rosa, Mandarina, Flor de Laranjeira, Cacau e Baunilha" },
+      { id: 20, brand: "Animale", name: "For Men", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 210.00, manualPrices: {}, notes: "Frésia, Limão, Lavanda, Bagas de Zimbro e Couro" },
+      { id: 21, brand: "Lattafa", name: "Khamrah", category: "Árabe", gender: "Unissex", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 275.00, manualPrices: {}, notes: "Canela, Noz-moscada, Tâmaras, Pralinê, Baunilha e Mirra" },
+      { id: 22, brand: "Al Wataniah", name: "Ameerat Al Arab", category: "Árabe", gender: "Feminino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 210.00, manualPrices: {}, notes: "Cítricos, Bergamota, Almíscar Branco, Babosa e Jasmim" },
+      { id: 23, brand: "Lattafa", name: "Asad Elixir", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 265.00, manualPrices: {}, notes: "Especiarias Intensas, Tabaco Doce, Âmbar Dourado e Madeiras" },
+      { id: 24, brand: "Lattafa", name: "Yara", category: "Árabe", gender: "Feminino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 235.00, manualPrices: {}, notes: "Orquídea, Heliotrópio, Acorde Gourmand, Baunilha e Sândalo" },
+      { id: 25, brand: "Decants Grife", name: "Makharten", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 220.00, manualPrices: {}, notes: "Especiarias Frescas, Madeiras Nobres e Âmbar Sofisticado" },
+      { id: 26, brand: "Decants Grife", name: "Envoi", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 220.00, manualPrices: {}, notes: "Cítricos Aromáticos, Lavanda, Vetiver e Cedro" },
+      { id: 27, brand: "Dolce & Gabbana", name: "The One", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 460.00, manualPrices: {}, notes: "Toranja, Coentro, Manjericão, Cardamomo, Tabaco e Âmbar" },
+      { id: 28, brand: "Dior", name: "Sauvage", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 640.00, manualPrices: {}, notes: "Bergamota da Calábria, Pimenta Sichuan, Lavanda e Ambroxan" },
+      { id: 29, brand: "Dolce & Gabbana", name: "Devotion", category: "Designer", gender: "Feminino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 520.00, manualPrices: {}, notes: "Limão Cristalizado, Flor de Laranjeira, Panacotta e Baunilha" },
+      { id: 30, brand: "French Avenue", name: "Liquid Brun", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 310.00, manualPrices: {}, notes: "Canela, Flor de Laranjeira, Cardamomo, Baunilha Bourbon e Pralinê" },
+      { id: 31, brand: "Arabian Essence", name: "Bidaya Gris", category: "Árabe", gender: "Unissex", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 260.00, manualPrices: {}, notes: "Figo, Chá Preto, Cardamomo, Íris, Sândalo e Fava Tonka" },
+      { id: 32, brand: "Decants Grife", name: "The Command", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 225.00, manualPrices: {}, notes: "Bergamota, Pimenta Preta, Couro, Patchouli e Madeiras Secas" },
+      { id: 33, brand: "Decants Grife", name: "Noble Vetiver", category: "Nicho & Inspirados", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 225.00, manualPrices: {}, notes: "Vetiver Terroso, Toranja, Pimenta Rosa e Cedro" },
+      { id: 34, brand: "Rasasi", name: "Hawas Kobra", category: "Árabe", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 310.00, manualPrices: {}, notes: "Maçã, Bergamota, Canela, Notas Aquáticas e Âmbar Cinzento" },
+      { id: 35, brand: "Ferrari", name: "Scuderia Black", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 210.00, manualPrices: {}, notes: "Maçã Vermelha, Ameixa, Canela, Cardamomo e Baunilha" },
+      { id: 36, brand: "Paco Rabanne", name: "1 Million", category: "Designer", gender: "Masculino", capacityMl: 100, remainingMl: 100, soldMl: 0, totalBottlePrice: 490.00, manualPrices: {}, notes: "Mandarina Sanguínea, Hortelã, Canela, Rosa, Couro e Âmbar" }
     ];
     /*__DEFAULT_STATE_END__*/
 
     // =========================================================================
-    // 2. STATE, CLOUD REAL-TIME SYNC (FIREBASE RTDB) & PERMANENT HTML EXPORT
+    // 2. APPLICATION STATE & STORAGE KEYS
     // =========================================================================
-    const STORAGE_KEY_PERFUMES = 'decants_grife_v6_perfumes';
-    const STORAGE_KEY_CONFIG = 'decants_grife_v6_config';
-    const STORAGE_KEY_CART = 'decants_grife_v6_cart';
+    const STORAGE_KEY_PERFUMES = 'decants_grife_perfumes_v5';
+    const STORAGE_KEY_CONFIG = 'decants_grife_config_v5';
+    const STORAGE_KEY_CART = 'decants_grife_cart_v5';
+    const SESSION_KEY_AUTH = 'decants_grife_admin_auth_v5';
 
     let perfumes = [];
-    let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = {};
     let cart = [];
-    let selectedVolumes = {};
+    let isAdminAuthenticated = false;
+    let isSharedReadOnlyView = false;
+    let cloudSyncTimer = null;
+
     let activeCategory = 'Todos';
     let activeGender = 'Todos';
+    let onlyAvailable = false;
     let searchQuery = '';
-    let isAdminAuthenticated = false;
-    let isViewingSharedLink = false;
-    let cloudSyncDebounceTimer = null;
+    let selectedVolumes = {};
 
-    function normalizeFirebaseRtdbEndpoint(rawUrl) {
-      const cleaned = (rawUrl || '').trim().replace(/\/+$/, '');
-      if (!cleaned) return '';
-      if (cleaned.endsWith('.json')) return cleaned;
-      return `${cleaned}/decants_grife_state.json`;
-    }
-
-    function updateCloudSyncIndicator(statusText, isSuccess = true) {
-      const badge = document.getElementById('cloud-sync-badge');
-      const settingsStatus = document.getElementById('cloud-settings-status');
-      const footerNote = document.getElementById('admin-footer-sync-note');
-
-      if (badge) {
-        if (!statusText) {
-          badge.classList.add('hidden');
-        } else {
-          badge.textContent = statusText;
-          badge.classList.remove('hidden');
-          badge.className = isSuccess
-            ? 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950/60 border border-emerald-500/40 text-emerald-300'
-            : 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/60 border border-amber-500/40 text-amber-300';
-        }
-      }
-      if (settingsStatus && statusText) {
-        settingsStatus.textContent = statusText;
-        settingsStatus.className = isSuccess ? 'text-[11px] text-emerald-400 font-medium' : 'text-[11px] text-amber-400 font-medium';
-      }
-      if (footerNote && statusText) {
-        footerNote.innerHTML = isSuccess
-          ? `<i class="fa-solid fa-cloud-check text-emerald-400 mr-1.5"></i>${statusText}`
-          : `<i class="fa-solid fa-circle-info text-champagne mr-1.5"></i>${statusText}`;
-      }
-    }
-
-    function scheduleCloudSync() {
-      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl);
-      if (!endpoint) return;
-      clearTimeout(cloudSyncDebounceTimer);
-      updateCloudSyncIndicator('Sincronizando nuvem...', true);
-      cloudSyncDebounceTimer = setTimeout(() => {
-        pushStateToFirebaseCloud(false);
-      }, 700);
-    }
-
-    async function pushStateToFirebaseCloud(showUserFeedback = false) {
-      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl);
-      if (!endpoint) {
-        if (showUserFeedback) {
-          showToast('Informe a URL do Firebase Realtime Database na Aba 3 antes de sincronizar.', 'error');
-        }
-        return false;
-      }
-
-      const publicConfig = {
-        whatsappNumber: config.whatsappNumber,
-        vipGroupLink: config.vipGroupLink,
-        companyName: config.companyName,
-        cnpj: config.cnpj,
-        pixType: config.pixType,
-        pixKey: config.pixKey,
-        pixHolder: config.pixHolder,
-        firebaseRtdbUrl: config.firebaseRtdbUrl,
-        supplies: config.supplies,
-        multiplier: config.multiplier,
-        minPrice: config.minPrice,
-        roundTo90: config.roundTo90
-      };
-
-      const cloudPayload = {
-        updatedAt: new Date().toISOString(),
-        config: publicConfig,
-        perfumes: perfumes.map(p => ({
-          id: p.id,
-          brand: p.brand,
-          name: p.name,
-          category: p.category,
-          gender: p.gender,
-          bottlePrice: Number(p.bottlePrice) || 0,
-          remainingMl: Number(p.remainingMl) || 0,
-          totalMl: Number(p.totalMl) || 100,
-          soldMl: Number(p.soldMl) || 0,
-          customPrices: p.customPrices || {},
-          notes: p.notes || ''
-        }))
-      };
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(cloudPayload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        updateCloudSyncIndicator(`Nuvem sincronizada às ${timeStr}`, true);
-        if (showUserFeedback) {
-          showToast('Preços e estoques sincronizados em tempo real na nuvem!');
-        }
-        return true;
-      } catch (err) {
-        updateCloudSyncIndicator('Falha ao gravar na nuvem (verifique regras RTDB)', false);
-        if (showUserFeedback) {
-          showToast('Não foi possível gravar no Firebase RTDB. Verifique a URL e as permissões.', 'error');
-        }
-        return false;
-      }
-    }
-
-    async function fetchStateFromFirebaseCloud() {
-      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl || DEFAULT_CONFIG.firebaseRtdbUrl);
-      if (!endpoint) return false;
-
-      try {
-        const res = await fetch(endpoint, { cache: 'no-store' });
-        if (!res.ok) return false;
-        const data = await res.json();
-        if (!data || typeof data !== 'object') return false;
-
-        if (data.config && typeof data.config === 'object') {
-          const preservedPassword = config.adminPassword;
-          config = {
-            ...DEFAULT_CONFIG,
-            ...config,
-            ...data.config,
-            adminPassword: preservedPassword,
-            supplies: { ...DEFAULT_CONFIG.supplies, ...(data.config.supplies || {}) }
-          };
-        }
-
-        if (Array.isArray(data.perfumes) && data.perfumes.length > 0) {
-          perfumes = data.perfumes.map(p => ({
-            ...p,
-            bottlePrice: Number(p.bottlePrice) || 0,
-            remainingMl: Number(p.remainingMl) || 0,
-            totalMl: Math.max(1, Number(p.totalMl) || 100),
-            soldMl: Number(p.soldMl) || 0,
-            customPrices: p.customPrices || {}
-          }));
-        }
-
-        perfumes.forEach(p => ensureValidSelectedVolume(p));
-        syncPublicStoreInfo();
-        renderCatalog();
-        updateCartUI();
-        if (isAdminAuthenticated) {
-          renderAdminTable();
-        }
-        updateCloudSyncIndicator('Sincronizado com nuvem', true);
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
+    // =========================================================================
+    // 3. URL & CLOUD SYNC ENGINE
+    // =========================================================================
     function buildCompactSharePayload() {
       const compactPerfumes = perfumes.map(p => {
-        const entry = [
-          p.id,
-          Number(p.bottlePrice) || 0,
-          Number(p.remainingMl) || 0,
-          Number(p.totalMl) || 100
-        ];
-        const hasCustom = p.customPrices && Object.keys(p.customPrices).length > 0;
-        const isCustomItem = !DEFAULT_PERFUMES.some(dp => dp.id === p.id);
-        if (hasCustom || isCustomItem) {
-          entry.push(hasCustom ? p.customPrices : null);
-        }
-        if (isCustomItem) {
-          entry.push({
-            b: p.brand,
-            n: p.name,
-            c: p.category,
-            g: p.gender,
-            t: p.notes || ''
+        const mp = {};
+        if (p.manualPrices) {
+          FRACTIONS.forEach(vol => {
+            if (p.manualPrices[vol] !== null && p.manualPrices[vol] !== undefined && p.manualPrices[vol] !== '') {
+              mp[vol] = Number(p.manualPrices[vol]);
+            }
           });
         }
-        return entry;
+        return [
+          p.id,
+          p.brand,
+          p.name,
+          p.category,
+          p.gender,
+          Number(p.capacityMl) || 100,
+          Number(p.remainingMl) || 0,
+          Number(p.soldMl) || 0,
+          Number(p.totalBottlePrice) || 0,
+          mp,
+          p.notes || ''
+        ];
       });
 
-      const payload = {
+      return {
         w: config.whatsappNumber,
-        v: config.vipGroupLink,
+        v: config.groupLink || config.vipGroupLink || DIRECT_GROUP_INVITE_LINK,
         n: config.companyName,
         j: config.cnpj,
         pt: config.pixType,
@@ -1285,121 +1176,16 @@
         r: config.roundTo90 ? 1 : 0,
         p: compactPerfumes
       };
-
-      const jsonStr = JSON.stringify(payload);
-      if (typeof LZString !== 'undefined') {
-        return LZString.compressToEncodedURIComponent(jsonStr);
-      }
-      return btoa(unescape(encodeURIComponent(jsonStr)));
-    }
-
-    function decodeCompactSharePayload(encoded) {
-      if (!encoded) return null;
-      try {
-        let jsonStr = null;
-        if (typeof LZString !== 'undefined') {
-          jsonStr = LZString.decompressFromEncodedURIComponent(encoded);
-        }
-        if (!jsonStr) {
-          jsonStr = decodeURIComponent(escape(atob(encoded)));
-        }
-        return JSON.parse(jsonStr);
-      } catch (err) {
-        return null;
-      }
-    }
-
-    function buildShareableCatalogUrl() {
-      const compressed = buildCompactSharePayload();
-      const baseUrl = window.location.origin + window.location.pathname;
-      return `${baseUrl}#c=${compressed}`;
-    }
-
-    function copyShareableCatalogUrl() {
-      const shareUrl = buildShareableCatalogUrl();
-
-      const tempInput = document.createElement('textarea');
-      tempInput.value = shareUrl;
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Link direto com preços e estoques copiado!');
-      } catch (err) {
-        showToast('Não foi possível copiar o link automaticamente.', 'error');
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    function downloadPermanentIndexHtml() {
-      try {
-        const docClone = document.documentElement.cloneNode(true);
-
-        ['cart-drawer-backdrop', 'pix-modal', 'admin-login-modal', 'replenish-modal', 'admin-modal', 'empty-state', 'floating-cart-btn'].forEach(id => {
-          const el = docClone.querySelector(`#${id}`);
-          if (el) el.classList.add('hidden');
-        });
-        const drawerEl = docClone.querySelector('#cart-drawer');
-        if (drawerEl) drawerEl.classList.add('translate-x-full');
-
-        const gridEl = docClone.querySelector('#perfumes-grid');
-        if (gridEl) gridEl.innerHTML = '';
-        const toastEl = docClone.querySelector('#toast-container');
-        if (toastEl) toastEl.innerHTML = '';
-
-        const exportConfig = JSON.parse(JSON.stringify(config));
-        const exportPerfumes = perfumes.map(p => ({
-          id: p.id,
-          brand: p.brand,
-          name: p.name,
-          category: p.category,
-          gender: p.gender,
-          bottlePrice: Number(p.bottlePrice) || 0,
-          remainingMl: Number(p.remainingMl) || 0,
-          totalMl: Number(p.totalMl) || 100,
-          soldMl: Number(p.soldMl) || 0,
-          customPrices: p.customPrices || {},
-          notes: p.notes || ''
-        }));
-
-        const replacementBlock =
-          `/*__DEFAULT_STATE_START__*/\n` +
-          `    const DEFAULT_CONFIG = ${JSON.stringify(exportConfig, null, 2)};\n\n` +
-          `    const DEFAULT_PERFUMES = ${JSON.stringify(exportPerfumes, null, 2)};\n` +
-          `    /*__DEFAULT_STATE_END__*/`;
-
-        let htmlOutput = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const markerRegex = /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//;
-
-        if (markerRegex.test(htmlOutput)) {
-          htmlOutput = htmlOutput.replace(markerRegex, replacementBlock);
-        } else {
-          htmlOutput = htmlOutput
-            .replace(/const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/, `const DEFAULT_CONFIG = ${JSON.stringify(exportConfig, null, 2)};`)
-            .replace(/const DEFAULT_PERFUMES = \[[\s\S]*?\n    \];/, `const DEFAULT_PERFUMES = ${JSON.stringify(exportPerfumes, null, 2)};`);
-        }
-
-        const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(url);
-
-        showToast('Arquivo <strong>index.html</strong> gerado com todos os valores fixos no código! Basta subir na hospedagem.');
-      } catch (err) {
-        showToast('Erro ao gerar o arquivo index.html.', 'error');
-      }
     }
 
     function applySharedPayloadToRuntime(sharedData) {
       if (!sharedData) return false;
 
       if (sharedData.w) config.whatsappNumber = sharedData.w;
-      if (sharedData.v) config.vipGroupLink = sharedData.v;
+      if (sharedData.v) {
+        config.groupLink = sharedData.v;
+        config.vipGroupLink = sharedData.v;
+      }
       if (sharedData.n) config.companyName = sharedData.n;
       if (sharedData.j) config.cnpj = sharedData.j;
       if (sharedData.pt) config.pixType = sharedData.pt;
@@ -1408,115 +1194,224 @@
       if (typeof sharedData.fb === 'string') config.firebaseRtdbUrl = sharedData.fb;
 
       if (Array.isArray(sharedData.s) && sharedData.s.length === FRACTIONS.length) {
+        config.supplies = {};
         FRACTIONS.forEach((vol, idx) => {
           config.supplies[vol] = Number(sharedData.s[idx]) || 0;
         });
       }
-      if (typeof sharedData.m === 'number') config.multiplier = sharedData.m;
-      if (typeof sharedData.mp === 'number') config.minPrice = sharedData.mp;
-      if (typeof sharedData.r === 'number') config.roundTo90 = sharedData.r === 1;
+      if (sharedData.m !== undefined) config.multiplier = Number(sharedData.m) || 2.0;
+      if (sharedData.mp !== undefined) config.minPrice = Number(sharedData.mp) || 0;
+      if (sharedData.r !== undefined) config.roundTo90 = Boolean(sharedData.r);
 
-      if (Array.isArray(sharedData.p)) {
-        const baseList = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
-        const baseMap = new Map(baseList.map(item => [item.id, item]));
-        const reconstructed = [];
-
-        sharedData.p.forEach(entry => {
-          if (!Array.isArray(entry) || entry.length < 4) return;
-          const [id, bottlePrice, remainingMl, totalMl, customPrices, meta] = entry;
-          const existing = baseMap.get(id);
-
-          if (existing) {
-            existing.bottlePrice = Number(bottlePrice) || 0;
-            existing.remainingMl = Number(remainingMl) || 0;
-            existing.totalMl = Math.max(1, Number(totalMl) || 100);
-            existing.customPrices = (customPrices && typeof customPrices === 'object') ? customPrices : {};
-            reconstructed.push(existing);
-            baseMap.delete(id);
-          } else if (meta && typeof meta === 'object') {
-            reconstructed.push({
-              id,
-              brand: meta.b || 'Decants Grife',
-              name: meta.n || `Perfume #${id}`,
-              category: meta.c || 'Árabe',
-              gender: meta.g || 'Masculino',
-              bottlePrice: Number(bottlePrice) || 0,
-              remainingMl: Number(remainingMl) || 0,
-              totalMl: Math.max(1, Number(totalMl) || 100),
-              soldMl: 0,
-              customPrices: (customPrices && typeof customPrices === 'object') ? customPrices : {},
-              notes: meta.t || 'Fragrância selecionada Decants Grife'
-            });
-          }
-        });
-
-        baseMap.forEach(leftover => reconstructed.push(leftover));
-        perfumes = reconstructed;
+      if (Array.isArray(sharedData.p) && sharedData.p.length > 0) {
+        perfumes = sharedData.p.map(row => ({
+          id: row[0],
+          brand: row[1],
+          name: row[2],
+          category: row[3],
+          gender: row[4],
+          capacityMl: Number(row[5]) || 100,
+          remainingMl: Number(row[6]) || 0,
+          soldMl: Number(row[7]) || 0,
+          totalBottlePrice: Number(row[8]) || 0,
+          manualPrices: row[9] || {},
+          notes: row[10] || ''
+        }));
       }
 
+      perfumes.forEach(p => ensureValidSelectedVolume(p));
       return true;
     }
 
-    function loadState() {
-      const hash = window.location.hash || '';
-      const matchHash = hash.match(/#c=([^&]+)/);
-      let loadedFromHash = false;
+    function readSharedCatalogFromUrl() {
+      try {
+        const hash = window.location.hash || '';
+        const match = hash.match(/c=([A-Za-z0-9+\-$_]+)/);
+        if (!match || !match[1] || typeof LZString === 'undefined') return null;
 
-      if (matchHash && matchHash[1]) {
-        const decoded = decodeCompactSharePayload(matchHash[1]);
-        if (decoded) {
-          config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-          loadedFromHash = applySharedPayloadToRuntime(decoded);
-          isViewingSharedLink = loadedFromHash;
-        }
+        const decompressed = LZString.decompressFromEncodedURIComponent(match[1]);
+        if (!decompressed) return null;
+
+        const parsed = JSON.parse(decompressed);
+        if (!parsed || !Array.isArray(parsed.p)) return null;
+        return parsed;
+      } catch (e) {
+        return null;
       }
+    }
 
-      if (!loadedFromHash) {
-        try {
-          const savedPerfumes = localStorage.getItem(STORAGE_KEY_PERFUMES);
-          perfumes = savedPerfumes ? JSON.parse(savedPerfumes) : JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
-
-          const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
-          if (savedConfig) {
-            const parsed = JSON.parse(savedConfig);
-            config = {
-              ...DEFAULT_CONFIG,
-              ...parsed,
-              supplies: { ...DEFAULT_CONFIG.supplies, ...(parsed.supplies || {}) }
-            };
-          } else {
-            config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-          }
-        } catch (e) {
-          perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
-          config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    function syncUrlHashWithCatalog() {
+      try {
+        if (typeof LZString === 'undefined') return;
+        const payload = buildCompactSharePayload();
+        const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
+        if (compressed) {
+          window.history.replaceState(null, '', '#c=' + compressed);
         }
-      } else {
-        try {
-          const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
-          if (savedConfig) {
-            const parsed = JSON.parse(savedConfig);
-            if (parsed.adminPassword) {
-              config.adminPassword = parsed.adminPassword;
-            }
-          }
-        } catch (e) {}
+      } catch (e) {
+        // Ignore history restriction in sandboxed environments
+      }
+    }
+
+    function getFirebaseEndpointUrl() {
+      const base = (config.firebaseRtdbUrl || '').trim().replace(/\/+$/, '');
+      if (!base) return '';
+      return base + '/decants_grife_catalog.json';
+    }
+
+    function scheduleCloudSync() {
+      const endpoint = getFirebaseEndpointUrl();
+      if (!endpoint) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => {
+        pushStateToFirebaseCloud(false);
+      }, 900);
+    }
+
+    async function pushStateToFirebaseCloud(showFeedback = false) {
+      const endpoint = getFirebaseEndpointUrl();
+      if (!endpoint) {
+        if (showFeedback) {
+          showToast('Configure primeiro a URL do Firebase Realtime Database.', 'error');
+        }
+        return;
       }
 
       try {
-        const savedCart = localStorage.getItem(STORAGE_KEY_CART);
-        cart = savedCart ? JSON.parse(savedCart) : [];
-      } catch (e) {
-        cart = [];
+        const payload = buildCompactSharePayload();
+        const response = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        if (showFeedback) {
+          showToast('Catálogo sincronizado na nuvem com sucesso!');
+        }
+      } catch (err) {
+        if (showFeedback) {
+          showToast('Falha ao conectar ao Firebase. Verifique a URL e as regras de leitura/escrita.', 'error');
+        }
+      }
+    }
+
+    async function fetchStateFromFirebaseCloud() {
+      const endpoint = getFirebaseEndpointUrl();
+      if (!endpoint) return;
+
+      try {
+        const response = await fetch(endpoint, { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && Array.isArray(data.p)) {
+          applySharedPayloadToRuntime(data);
+          syncPublicStoreInfo();
+          renderPerfumes();
+          if (isAdminAuthenticated) {
+            renderAdminTable();
+          }
+        }
+      } catch (err) {
+        // Fallback silently to embedded defaults or local storage
+      }
+    }
+
+    function copyShareableCatalogUrl() {
+      syncUrlHashWithCatalog();
+      const shareUrl = window.location.href;
+      copyTextToClipboard(shareUrl, 'Link direto da vitrine (com preços e estoque) copiado!');
+    }
+
+    function downloadPermanentIndexHtml() {
+      try {
+        const docClone = document.documentElement.cloneNode(true);
+        const cloneScript = Array.from(docClone.querySelectorAll('script')).find(s =>
+          s.textContent.includes('/*__DEFAULT_STATE_START__*/')
+        );
+
+        if (!cloneScript) {
+          showToast('Não foi possível localizar o bloco de configuração no HTML.', 'error');
+          return;
+        }
+
+        const cleanConfig = {
+          ...config,
+          whatsappNumber: sanitizeWhatsAppNumber(config.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER)
+        };
+
+        const replacementBlock =
+          `/*__DEFAULT_STATE_START__*/\n` +
+          `    const DEFAULT_CONFIG = ${JSON.stringify(cleanConfig, null, 2)};\n\n` +
+          `    const DEFAULT_PERFUMES = ${JSON.stringify(perfumes, null, 2)};\n` +
+          `    /*__DEFAULT_STATE_END__*/`;
+
+        cloneScript.textContent = cloneScript.textContent.replace(
+          /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//,
+          replacementBlock
+        );
+
+        const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Arquivo index.html baixado com todos os valores fixados no código!');
+      } catch (err) {
+        showToast('Erro ao gerar o arquivo index.html.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION & LOCAL STORAGE
+    // =========================================================================
+    function initAppState() {
+      const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
+      const savedPerfumes = localStorage.getItem(STORAGE_KEY_PERFUMES);
+      const savedCart = localStorage.getItem(STORAGE_KEY_CART);
+
+      config = savedConfig ? { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) } : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      config.supplies = { ...DEFAULT_CONFIG.supplies, ...(config.supplies || {}) };
+
+      if (savedPerfumes) {
+        const parsed = JSON.parse(savedPerfumes);
+        perfumes = Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+      } else {
+        perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+      }
+
+      cart = savedCart ? JSON.parse(savedCart) : [];
+      isAdminAuthenticated = sessionStorage.getItem(SESSION_KEY_AUTH) === 'true';
+
+      // Check if opened via shared link (#c=...)
+      const sharedData = readSharedCatalogFromUrl();
+      if (sharedData) {
+        applySharedPayloadToRuntime(sharedData);
+        if (!isAdminAuthenticated) {
+          isSharedReadOnlyView = true;
+        }
       }
 
       perfumes.forEach(p => {
-        if (typeof p.soldMl !== 'number') p.soldMl = 0;
-        if (!p.customPrices) p.customPrices = {};
+        if (!p.manualPrices) p.manualPrices = {};
+        if (p.soldMl === undefined) p.soldMl = 0;
         ensureValidSelectedVolume(p);
       });
 
       syncPublicStoreInfo();
+      updateAdminLockVisuals();
+      renderPerfumes();
+      updateCartUI();
+
+      // Pull from Firebase RTDB if configured
+      if (getFirebaseEndpointUrl()) {
+        fetchStateFromFirebaseCloud();
+      }
     }
 
     function ensureValidSelectedVolume(perfume) {
@@ -1531,13 +1426,17 @@
     }
 
     function syncPublicStoreInfo() {
-      const vipUrl = normalizeExternalUrl(config.vipGroupLink || DEFAULT_CONFIG.vipGroupLink);
+      const phone = sanitizeWhatsAppNumber(config.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER);
+      const rawVip = (config.groupLink || config.vipGroupLink || '').trim();
+      const vipUrl = !rawVip
+        ? DIRECT_GROUP_INVITE_LINK
+        : normalizeExternalUrl(rawVip);
+
       ['vip-group-link', 'header-vip-link', 'mobile-vip-link', 'floating-vip-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = vipUrl;
       });
 
-      const phone = sanitizeWhatsAppNumber(config.whatsappNumber);
       const supportUrl = buildWhatsAppUrl(phone, "Olá, *Decants Grife*! Estava navegando pelo catálogo oficial e gostaria de atendimento.");
       const receiptUrl = buildWhatsAppUrl(phone, "Olá, *Decants Grife*! Segue o comprovante do pagamento via PIX referente ao meu pedido.");
 
@@ -1546,57 +1445,51 @@
       if (footerSupportEl) footerSupportEl.href = supportUrl;
       if (modalReceiptEl) modalReceiptEl.href = receiptUrl;
 
-      // Legal CNPJ display in footer
       const legalEl = document.getElementById('footer-legal-cnpj');
       if (legalEl) {
-        const name = config.companyName || 'Decants Grife';
-        const cnpj = config.cnpj || '68.610.750/0001-19';
-        legalEl.textContent = `${name} • CNPJ: ${cnpj} — Todos os direitos reservados.`;
+        legalEl.textContent = `${config.companyName || 'Decants Grife'} • CNPJ: ${config.cnpj || '68.610.750/0001-19'} — Todos os direitos reservados.`;
       }
 
-      // PIX displays in Footer, Drawer & Modal
-      const pixType = config.pixType || 'CNPJ';
       const pixKey = config.pixKey || '68610750000119';
+      const pixType = config.pixType || 'CNPJ';
       const pixHolder = config.pixHolder || 'Decants Grife';
 
       const footerPixLabel = document.getElementById('footer-pix-label');
+      const drawerPixKey = document.getElementById('drawer-pix-key');
+      const drawerPixType = document.getElementById('drawer-pix-type');
+      const drawerPixHolder = document.getElementById('drawer-pix-holder');
+      const modalPixKey = document.getElementById('modal-pix-key');
+      const modalPixType = document.getElementById('modal-pix-type');
+      const modalPixHolder = document.getElementById('modal-pix-holder');
+
       if (footerPixLabel) footerPixLabel.textContent = pixKey;
-
-      const drawerType = document.getElementById('drawer-pix-type');
-      const drawerKey = document.getElementById('drawer-pix-key');
-      const drawerHolder = document.getElementById('drawer-pix-holder');
-      if (drawerType) drawerType.textContent = pixType;
-      if (drawerKey) drawerKey.textContent = pixKey;
-      if (drawerHolder) drawerHolder.textContent = `Favorecido: ${pixHolder}`;
-
-      const modalType = document.getElementById('modal-pix-type');
-      const modalKey = document.getElementById('modal-pix-key');
-      const modalHolder = document.getElementById('modal-pix-holder');
-      if (modalType) modalType.textContent = pixType;
-      if (modalKey) modalKey.textContent = pixKey;
-      if (modalHolder) modalHolder.textContent = pixHolder;
+      if (drawerPixKey) drawerPixKey.textContent = pixKey;
+      if (drawerPixType) drawerPixType.textContent = pixType;
+      if (drawerPixHolder) drawerPixHolder.textContent = `Favorecido: ${pixHolder}`;
+      if (modalPixKey) modalPixKey.textContent = pixKey;
+      if (modalPixType) modalPixType.textContent = pixType;
+      if (modalPixHolder) modalPixHolder.textContent = pixHolder;
     }
 
     function savePerfumesToStorage() {
-      localStorage.setItem(STORAGE_KEY_PERFUMES, JSON.stringify(perfumes));
+      if (!isSharedReadOnlyView) {
+        localStorage.setItem(STORAGE_KEY_PERFUMES, JSON.stringify(perfumes));
+      }
       if (isAdminAuthenticated) {
+        syncUrlHashWithCatalog();
         scheduleCloudSync();
       }
+      renderPerfumes();
     }
 
     function saveConfigToStorage() {
-      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
-      syncPublicStoreInfo();
-      if (isAdminAuthenticated) {
-        scheduleCloudSync();
+      if (!isSharedReadOnlyView) {
+        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
       }
-    }
-
-    function saveConfigToStorage() {
-      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
       syncPublicStoreInfo();
       if (isAdminAuthenticated) {
-        syncUrlHashWithCurrentState();
+        syncUrlHashWithCatalog();
+        scheduleCloudSync();
       }
     }
 
@@ -1606,71 +1499,73 @@
     }
 
     // =========================================================================
-    // 3. DYNAMIC DECANT PRICING ENGINE (2, 3, 5, 10, 15 ML)
+    // 5. DYNAMIC DECANT PRICING ENGINE (2, 3, 5, 10, 15 ML)
     // =========================================================================
-    function calculateFractionMetrics(perfume) {
-      const bottlePrice = Number(perfume.bottlePrice) || 0;
-      const totalMl = Math.max(1, Number(perfume.totalMl) || 100);
-
-      if (bottlePrice <= 0) {
-        return {
-          isPriced: false,
-          costPerMl: 0,
-          fractions: {}
-        };
+    function applyCommercialRounding(rawValue) {
+      const minP = Number(config.minPrice) || 0;
+      let val = Math.max(rawValue, minP);
+      if (config.roundTo90) {
+        const integerPart = Math.floor(val);
+        val = (val - integerPart) > 0.90 ? (integerPart + 1) + 0.90 : integerPart + 0.90;
+      } else {
+        val = Math.round(val * 100) / 100;
       }
+      return Number(val.toFixed(2));
+    }
 
-      const costPerMl = bottlePrice / totalMl;
-      const mult = Math.max(1, Number(config.multiplier) || 1);
-      const minP = Math.max(0, Number(config.minPrice) || 0);
-      const customPrices = perfume.customPrices || {};
+    function calculateFractionMetrics(perfume) {
+      const totalBottle = Number(perfume.totalBottlePrice) || 0;
+      const cap = Math.max(1, Number(perfume.capacityMl) || 100);
+      const costPerMl = totalBottle / cap;
+      const mult = Math.max(1, Number(config.multiplier) || 2.0);
+      const manualMap = perfume.manualPrices || {};
+
+      const hasAnyManual = FRACTIONS.some(vol => manualMap[vol] !== undefined && manualMap[vol] !== null && manualMap[vol] !== '');
+      const isPriced = totalBottle > 0 || hasAnyManual;
 
       const fractions = {};
       FRACTIONS.forEach(vol => {
         const supplyCost = Number(config.supplies?.[vol]) || 0;
-        const rawCost = (costPerMl * vol) + supplyCost;
-        let sellPrice = Math.max(minP, rawCost * mult);
+        const unitCost = (costPerMl * vol) + supplyCost;
+        const autoPrice = totalBottle > 0 ? applyCommercialRounding(unitCost * mult) : 0;
 
-        if (config.roundTo90) {
-          sellPrice = Math.floor(sellPrice) + 0.90;
-        } else {
-          sellPrice = Math.round(sellPrice * 100) / 100;
-        }
-
-        const isManual = Number(customPrices[vol]) > 0;
-        if (isManual) {
-          sellPrice = Number(customPrices[vol]);
-        }
+        const hasManual = manualMap[vol] !== undefined && manualMap[vol] !== null && manualMap[vol] !== '';
+        const finalPrice = hasManual ? Number(manualMap[vol]) : autoPrice;
+        const profit = finalPrice > 0 ? (finalPrice - unitCost) : 0;
 
         fractions[vol] = {
           volume: vol,
-          rawCost,
-          price: sellPrice,
-          profit: sellPrice - rawCost,
-          isManual
+          supplyCost,
+          unitCost,
+          autoPrice,
+          price: finalPrice,
+          profit,
+          isManual: hasManual
         };
       });
 
       return {
-        isPriced: true,
+        isPriced,
+        totalBottle,
+        capacityMl: cap,
         costPerMl,
         fractions
       };
     }
 
     // =========================================================================
-    // 4. HELPERS (CURRENCY, SAFE LINKS, CLIPBOARD, TOAST)
+    // 6. HELPERS (URL, WHATSAPP, CLIPBOARD, TOASTS)
     // =========================================================================
     function normalizeExternalUrl(url) {
       const trimmed = (url || '').trim();
-      if (!trimmed) return DEFAULT_CONFIG.vipGroupLink;
+      if (!trimmed) return DIRECT_GROUP_INVITE_LINK;
       if (/^https?:\/\//i.test(trimmed)) return trimmed;
       return `https://${trimmed}`;
     }
 
     function sanitizeWhatsAppNumber(num) {
       const digits = (num || '').replace(/\D/g, '');
-      return digits.length >= 10 ? digits : DEFAULT_CONFIG.whatsappNumber;
+      return digits.length >= 10 ? digits : OFFICIAL_WHATSAPP_NUMBER;
     }
 
     function buildWhatsAppUrl(phone, text) {
@@ -1679,33 +1574,38 @@
     }
 
     function formatBRL(value) {
-      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
     function getBrandMonogram(brand) {
       const clean = (brand || 'DG').replace(/[^a-zA-Z0-9\s]/g, '').trim();
-      const words = clean.split(/\s+/);
-      if (words.length >= 2) {
-        return (words[0][0] + words[1][0]).toUpperCase();
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
       }
       return clean.substring(0, 2).toUpperCase();
     }
 
-    function copyPixKey() {
-      const key = config.pixKey || '68610750000119';
+    function copyTextToClipboard(text, successMsg) {
       const tempInput = document.createElement('textarea');
-      tempInput.value = key;
+      tempInput.value = text;
       tempInput.style.position = 'fixed';
       tempInput.style.opacity = '0';
       document.body.appendChild(tempInput);
+      tempInput.focus();
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(`Chave PIX copiada: <strong>${key}</strong>`);
+        showToast(successMsg);
       } catch (err) {
-        showToast('Não foi possível copiar automaticamente.', 'error');
+        showToast('Selecione e copie manualmente.', 'error');
       }
       document.body.removeChild(tempInput);
+    }
+
+    function copyPixKey() {
+      const pixKey = config.pixKey || '68610750000119';
+      copyTextToClipboard(pixKey, `Chave PIX <strong>${pixKey}</strong> copiada!`);
     }
 
     function openPixModal() {
@@ -1717,127 +1617,133 @@
       document.getElementById('pix-modal').classList.add('hidden');
     }
 
-    function showToast(message, type = 'champagne') {
+    function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      const borderClass = type === 'error' ? 'border-red-500/50 text-red-200' : 'border-champagne/50 text-ivory';
-      const iconHtml = type === 'error'
-        ? '<i class="fa-solid fa-circle-exclamation text-red-400"></i>'
-        : '<i class="fa-solid fa-check-circle text-champagne"></i>';
+      const accentBorder = type === 'error'
+        ? 'border-red-500/45 bg-carbon text-red-200'
+        : 'border-champagne/45 bg-carbon text-ivory';
 
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-obsidian/95 backdrop-blur-md border ${borderClass} shadow-2xl text-xs font-normal transform transition-all duration-300`;
-      toast.innerHTML = `${iconHtml}<span>${message}</span>`;
-
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border ${accentBorder} shadow-2xl backdrop-blur-md text-xs transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-400' : 'fa-check text-champagne'}"></i>
+        <span>${message}</span>
+      `;
       container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
       setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 2800);
+      }, 3200);
     }
 
     // =========================================================================
-    // 5. PUBLIC CATALOG RENDERING & FILTERS
+    // 7. STOREFRONT FILTERING & CARD RENDERING
     // =========================================================================
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+      renderPerfumes();
+    });
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderPerfumes();
+    }
+
     function setCategoryFilter(category) {
       activeCategory = category;
       document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === category) {
-          btn.classList.add('active', 'champagne-gradient-bg', 'text-obsidian', 'font-semibold', 'shadow-champagne-glow');
-          btn.classList.remove('bg-carbon', 'text-stone-300', 'border', 'border-champagne/20');
-        } else {
-          btn.classList.remove('active', 'champagne-gradient-bg', 'text-obsidian', 'font-semibold', 'shadow-champagne-glow');
-          btn.classList.add('bg-carbon', 'text-stone-300', 'border', 'border-champagne/20', 'hover:border-champagne/45');
-        }
+        btn.classList.toggle('active', btn.dataset.cat === category);
       });
-      renderCatalog();
+      renderPerfumes();
     }
 
     function setGenderFilter(gender) {
       activeGender = gender;
-      document.querySelectorAll('.gen-pill').forEach(btn => {
-        if (btn.dataset.gen === gender) {
-          btn.classList.add('active', 'bg-champagne/15', 'text-champagne-light', 'border', 'border-champagne/45');
-          btn.classList.remove('bg-carbon', 'text-stone-400', 'border-transparent');
-        } else {
-          btn.classList.remove('active', 'bg-champagne/15', 'text-champagne-light', 'border', 'border-champagne/45');
-          btn.classList.add('bg-carbon', 'text-stone-400', 'border', 'border-transparent', 'hover:text-stone-200');
-        }
+      document.querySelectorAll('.gen-pill[data-gen]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gen === gender);
       });
-      renderCatalog();
+      renderPerfumes();
     }
 
-    function clearSearch() {
-      const input = document.getElementById('search-input');
-      input.value = '';
-      searchQuery = '';
-      document.getElementById('clear-search-btn').classList.add('hidden');
-      renderCatalog();
+    function toggleAvailabilityFilter() {
+      onlyAvailable = !onlyAvailable;
+      const btn = document.getElementById('avail-filter-btn');
+      if (btn) btn.classList.toggle('active', onlyAvailable);
+      renderPerfumes();
     }
 
     function resetAllFilters() {
+      activeCategory = 'Todos';
+      activeGender = 'Todos';
+      onlyAvailable = false;
       clearSearch();
       setCategoryFilter('Todos');
       setGenderFilter('Todos');
+      const availBtn = document.getElementById('avail-filter-btn');
+      if (availBtn) availBtn.classList.remove('active');
+      renderPerfumes();
     }
 
-    function selectCardVolume(perfumeId, vol) {
+    function selectCardVolume(perfumeId, volume) {
       const perfume = perfumes.find(p => p.id === perfumeId);
       if (!perfume) return;
 
       const rem = Number(perfume.remainingMl) || 0;
-      if (vol > rem) return;
+      if (volume > rem) {
+        showToast(`Restam apenas ${rem} ml deste frasco.`, 'error');
+        return;
+      }
 
-      selectedVolumes[perfumeId] = vol;
+      selectedVolumes[perfumeId] = volume;
       const metrics = calculateFractionMetrics(perfume);
       if (!metrics.isPriced) return;
 
-      const frac = metrics.fractions[vol];
+      const frac = metrics.fractions[volume];
+      const currentPrice = frac ? frac.price : 0;
+
+      FRACTIONS.forEach(vol => {
+        const btn = document.getElementById(`vol-btn-${perfumeId}-${vol}`);
+        if (btn && !btn.disabled) {
+          btn.className = vol === volume
+            ? 'flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition champagne-gradient-bg text-obsidian shadow-sm'
+            : 'flex-1 py-1.5 rounded-lg text-[11px] font-medium transition bg-obsidian text-stone-400 hover:text-champagne-light border border-champagne/15';
+        }
+      });
+
       const priceEl = document.getElementById(`price-display-${perfumeId}`);
-      if (priceEl && frac) {
-        priceEl.textContent = formatBRL(frac.price);
+      if (priceEl) {
+        priceEl.textContent = formatBRL(currentPrice);
       }
 
       const orderLinkEl = document.getElementById(`wa-order-link-${perfumeId}`);
-      if (orderLinkEl && frac) {
-        const msg =
-          `Olá, *Decants Grife*!\n` +
-          `Gostaria de pedir o seguinte fracionado:\n\n` +
-          `• *${perfume.brand} - ${perfume.name}*\n` +
-          `• Volumetria: *${vol} ml*\n` +
-          `• Valor: *${formatBRL(frac.price)}*\n\n` +
-          `Aguardo confirmação para pagamento via PIX (CNPJ 68610750000119).`;
-        orderLinkEl.href = buildWhatsAppUrl(config.whatsappNumber, msg);
+      if (orderLinkEl) {
+        const orderMsg = `Olá, *Decants Grife*! Gostaria de pedir o decant:\n\n• *${perfume.brand} - ${perfume.name}*\n• Volumetria: *${volume} ml*\n• Valor: *${formatBRL(currentPrice)}*\n\nEstá disponível para envio?`;
+        orderLinkEl.href = buildWhatsAppUrl(config.whatsappNumber, orderMsg);
       }
-
-      FRACTIONS.forEach(v => {
-        const btn = document.getElementById(`vol-btn-${perfumeId}-${v}`);
-        if (!btn) return;
-        if (v > rem) return;
-        if (v === vol) {
-          btn.className = "py-1.5 rounded-lg text-[11px] font-semibold transition champagne-gradient-bg text-obsidian";
-        } else {
-          btn.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-stone-400 hover:text-stone-200";
-        }
-      });
     }
 
-    function renderCatalog() {
+    function renderPerfumes() {
       const grid = document.getElementById('perfumes-grid');
       const emptyState = document.getElementById('empty-state');
       const countEl = document.getElementById('catalog-count');
 
       const filtered = perfumes.filter(p => {
-        const matchCat = activeCategory === 'Todos' || p.category === activeCategory;
-        const matchGen = activeGender === 'Todos' || p.gender === activeGender;
-        const q = searchQuery.toLowerCase().trim();
-        const matchQuery = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.gender.toLowerCase().includes(q) ||
-          (p.notes && p.notes.toLowerCase().includes(q));
-
-        return matchCat && matchGen && matchQuery;
+        const matchesCat = activeCategory === 'Todos' || p.category === activeCategory;
+        const matchesGen = activeGender === 'Todos' || p.gender === activeGender;
+        const matchesAvail = !onlyAvailable || (Number(p.remainingMl) || 0) >= 2;
+        const matchesQuery = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.brand.toLowerCase().includes(searchQuery) ||
+          (p.notes && p.notes.toLowerCase().includes(searchQuery));
+        return matchesCat && matchesGen && matchesAvail && matchesQuery;
       });
 
       countEl.textContent = filtered.length;
@@ -1852,67 +1758,59 @@
 
       grid.innerHTML = filtered.map(p => {
         ensureValidSelectedVolume(p);
+        const selVol = selectedVolumes[p.id] || 5;
         const metrics = calculateFractionMetrics(p);
-        const rem = Number(p.remainingMl) || 0;
-        const total = Math.max(1, Number(p.totalMl) || 100);
-        const currentVol = selectedVolumes[p.id] || 5;
-        const currentFrac = metrics.fractions[currentVol];
-        const pct = Math.max(0, Math.min(100, Math.round((rem / total) * 100)));
+        const cap = Math.max(1, Number(p.capacityMl) || 100);
+        const rem = Math.max(0, Number(p.remainingMl) || 0);
+        const pct = Math.min(100, Math.round((rem / cap) * 100));
         const isLowStock = rem > 0 && rem <= 15;
         const isOutOfStock = rem < 2;
         const monogram = getBrandMonogram(p.brand);
 
-        let genderBadgeStyle = 'bg-stone-900 text-stone-400 border-stone-800';
-        if (p.gender === 'Masculino') genderBadgeStyle = 'bg-slate-900/90 text-slate-300 border-slate-800';
-        if (p.gender === 'Feminino') genderBadgeStyle = 'bg-stone-900 text-rose-200/80 border-rose-950/60';
-        if (p.gender === 'Unissex') genderBadgeStyle = 'bg-stone-900 text-champagne-light/85 border-champagne/25';
+        const activeFrac = metrics.fractions[selVol];
+        const currentPrice = activeFrac ? activeFrac.price : 0;
+
+        const genderBadgeStyle =
+          p.gender === 'Masculino' ? 'bg-stone-900 text-stone-300 border-stone-700/70' :
+          p.gender === 'Feminino' ? 'bg-champagne/10 text-champagne-light border-champagne/25' :
+          'bg-stone-900 text-champagne-light/90 border-champagne/20';
+
+        const consultMessage = `Olá, *Decants Grife*! Gostaria de consultar a disponibilidade e valores das frações (2, 3, 5, 10 ou 15 ml) do perfume *${p.brand} - ${p.name}*.`;
+        const orderMessage = `Olá, *Decants Grife*! Gostaria de pedir o decant:\n\n• *${p.brand} - ${p.name}*\n• Volumetria: *${selVol} ml*\n• Valor: *${formatBRL(currentPrice)}*\n\nEstá disponível para envio?`;
 
         const fractionButtonsHTML = FRACTIONS.map(vol => {
-          const disabled = vol > rem;
-          const isSelected = vol === currentVol && !disabled;
-          let btnClass = "py-1.5 rounded-lg text-[11px] font-medium transition text-stone-400 hover:text-stone-200";
-          if (disabled) {
-            btnClass = "py-1.5 rounded-lg text-[11px] font-normal text-stone-700 line-through cursor-not-allowed";
-          } else if (isSelected) {
-            btnClass = "py-1.5 rounded-lg text-[11px] font-semibold transition champagne-gradient-bg text-obsidian";
-          }
+          const disabled = rem < vol;
+          const isSelected = selVol === vol && !disabled;
+          const btnClass = disabled
+            ? 'flex-1 py-1.5 rounded-lg text-[11px] font-medium bg-obsidian/40 text-stone-600 border border-stone-800/70 cursor-not-allowed line-through'
+            : isSelected
+              ? 'flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition champagne-gradient-bg text-obsidian shadow-sm'
+              : 'flex-1 py-1.5 rounded-lg text-[11px] font-medium transition bg-obsidian text-stone-400 hover:text-champagne-light border border-champagne/15';
+
           return `
-            <button
+            <button 
               type="button"
-              id="vol-btn-${p.id}-${vol}"
-              onclick="selectCardVolume(${p.id}, ${vol})"
-              ${disabled ? 'disabled' : ''}
+              id="vol-btn-${p.id}-${vol}" 
+              ${disabled ? 'disabled' : `onclick="selectCardVolume(${p.id}, ${vol})"`}
               class="${btnClass}"
+              title="${disabled ? 'Volume indisponível no frasco atual' : `${vol} ml — ${formatBRL(metrics.fractions[vol]?.price || 0)}`}"
             >
               ${vol}ml
             </button>
           `;
         }).join('');
 
-        const orderMessage = currentFrac ? (
-          `Olá, *Decants Grife*!\n` +
-          `Gostaria de pedir o seguinte fracionado:\n\n` +
-          `• *${p.brand} - ${p.name}*\n` +
-          `• Volumetria: *${currentVol} ml*\n` +
-          `• Valor: *${formatBRL(currentFrac.price)}*\n\n` +
-          `Aguardo confirmação para pagamento via PIX (CNPJ 68610750000119).`
-        ) : '';
-
-        const consultMessage =
-          `Olá, *Decants Grife*!\n` +
-          `Gostaria de consultar a disponibilidade e valores das frações (2, 3, 5, 10 e 15 ml) da fragrância:\n\n` +
-          `• *${p.brand} - ${p.name}*`;
-
-        const bottomActionHTML = (metrics.isPriced && !isOutOfStock && currentFrac) ? `
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[9px] uppercase tracking-[0.18em] text-stone-500">Escolha a fração</span>
-              <span id="price-display-${p.id}" class="font-display text-xl font-bold text-ivory">
-                ${formatBRL(currentFrac.price)}
-              </span>
-            </div>
-            <div class="grid grid-cols-5 gap-1 bg-obsidian p-1 rounded-xl border border-champagne/20">
+        const bottomActionHTML = (metrics.isPriced && !isOutOfStock) ? `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-1">
               ${fractionButtonsHTML}
+            </div>
+
+            <div class="flex items-baseline justify-between pt-1">
+              <span class="text-[10px] uppercase tracking-wider text-stone-500">Valor da fração</span>
+              <span id="price-display-${p.id}" class="font-display text-xl font-bold text-champagne-light tracking-tight">
+                ${formatBRL(currentPrice)}
+              </span>
             </div>
           </div>
 
@@ -2031,7 +1929,7 @@
     }
 
     // =========================================================================
-    // 6. CART & WHATSAPP ACTIONS
+    // 8. CART & WHATSAPP CHECKOUT
     // =========================================================================
     function addToCart(perfumeId) {
       const perfume = perfumes.find(p => p.id === perfumeId);
@@ -2123,7 +2021,6 @@
       document.getElementById('drawer-total-items').textContent = `${totalQty} ${totalQty === 1 ? 'decant' : 'decants'} (${totalMl} ml)`;
       document.getElementById('drawer-subtotal').textContent = formatBRL(subtotal);
 
-      // Update Checkout Link dynamically
       const checkoutLink = document.getElementById('checkout-whatsapp-link');
       if (checkoutLink) {
         const customerName = (document.getElementById('customer-name-input')?.value || '').trim();
@@ -2168,11 +2065,11 @@
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 rounded-lg bg-graphite text-stone-300 hover:text-champagne flex items-center justify-center text-xs">
+            <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 rounded-lg bg-graphite text-stone-300 hover:text-champagne flex items-center justify-center text-xs">
               <i class="fa-solid fa-minus"></i>
             </button>
             <span class="w-5 text-center text-xs font-semibold text-ivory">${item.qty}</span>
-            <button onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 rounded-lg bg-graphite text-stone-300 hover:text-champagne flex items-center justify-center text-xs">
+            <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 rounded-lg bg-graphite text-stone-300 hover:text-champagne flex items-center justify-center text-xs">
               <i class="fa-solid fa-plus"></i>
             </button>
           </div>
@@ -2191,18 +2088,18 @@
     }
 
     // =========================================================================
-    // 7. ADMIN AUTHENTICATION & CONTROL PANEL
+    // 9. ADMIN AUTHENTICATION & PANEL NAVIGATION
     // =========================================================================
-    function updateLockIcons(unlocked) {
-      ['footer-lock-icon', 'header-lock-icon', 'mobile-lock-icon'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (unlocked) {
-          el.classList.remove('fa-lock');
-          el.classList.add('fa-lock-open', 'text-champagne');
+    function updateAdminLockVisuals() {
+      ['header-lock-icon', 'mobile-lock-icon', 'footer-lock-icon'].forEach(id => {
+        const icon = document.getElementById(id);
+        if (!icon) return;
+        if (isAdminAuthenticated) {
+          icon.classList.remove('fa-lock');
+          icon.classList.add('fa-lock-open', 'text-emerald-400');
         } else {
-          el.classList.remove('fa-lock-open', 'text-champagne');
-          el.classList.add('fa-lock');
+          icon.classList.remove('fa-lock-open', 'text-emerald-400');
+          icon.classList.add('fa-lock');
         }
       });
     }
@@ -2213,7 +2110,7 @@
       } else {
         document.getElementById('admin-password-input').value = '';
         document.getElementById('admin-login-modal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('admin-password-input').focus(), 50);
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 60);
       }
     }
 
@@ -2223,50 +2120,38 @@
 
     function submitAdminLogin(event) {
       event.preventDefault();
-      const entered = document.getElementById('admin-password-input').value;
-      const expected = config.adminPassword || DEFAULT_CONFIG.adminPassword;
+      const inputPass = document.getElementById('admin-password-input').value;
+      const expectedPass = config.adminPassword || 'admin123';
 
-      if (entered === expected) {
+      if (inputPass === expectedPass) {
         isAdminAuthenticated = true;
-        if (isViewingSharedLink) {
-          try {
-            const savedPerfumes = localStorage.getItem(STORAGE_KEY_PERFUMES);
-            if (savedPerfumes) perfumes = JSON.parse(savedPerfumes);
-            const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
-            if (savedConfig) {
-              const parsed = JSON.parse(savedConfig);
-              config = {
-                ...DEFAULT_CONFIG,
-                ...parsed,
-                supplies: { ...DEFAULT_CONFIG.supplies, ...(parsed.supplies || {}) }
-              };
-            }
-            isViewingSharedLink = false;
-            syncPublicStoreInfo();
-            renderCatalog();
-          } catch (e) {}
-        }
-        updateLockIcons(true);
+        isSharedReadOnlyView = false;
+        sessionStorage.setItem(SESSION_KEY_AUTH, 'true');
+        updateAdminLockVisuals();
         closeLoginModal();
         openAdminModal();
+        showToast('Acesso autorizado.');
       } else {
         showToast('Senha incorreta.', 'error');
         document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-password-input').focus();
       }
     }
 
     function logoutAdmin() {
       isAdminAuthenticated = false;
-      updateLockIcons(false);
+      sessionStorage.removeItem(SESSION_KEY_AUTH);
+      updateAdminLockVisuals();
       closeAdminModal();
       showToast('Painel bloqueado.');
     }
 
     function openAdminModal() {
       switchAdminTab('pricing');
+      renderAdminTable();
       populateRulesFields();
       populateSettingsFields();
-      renderAdminTable();
+      updateCloudStatusBadge();
       document.getElementById('admin-modal').classList.remove('hidden');
     }
 
@@ -2274,91 +2159,97 @@
       document.getElementById('admin-modal').classList.add('hidden');
     }
 
+    function updateCloudStatusBadge() {
+      const badge = document.getElementById('cloud-sync-badge');
+      const settingsStatus = document.getElementById('cloud-settings-status');
+      const hasCloud = Boolean(getFirebaseEndpointUrl());
+      if (badge) {
+        badge.classList.toggle('hidden', !hasCloud);
+        badge.innerHTML = '<i class="fa-solid fa-cloud mr-1"></i>Nuvem Ativa';
+      }
+      if (settingsStatus) {
+        settingsStatus.textContent = hasCloud ? 'Sincronização Ativa' : 'Opcional';
+        settingsStatus.className = hasCloud ? 'text-[11px] text-emerald-400 font-medium' : 'text-[11px] text-stone-400';
+      }
+    }
+
     function switchAdminTab(tabName) {
       ['pricing', 'rules', 'settings'].forEach(t => {
-        const panel = document.getElementById(`admin-tab-${t}`);
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
         const btn = document.getElementById(`tab-btn-${t}`);
         if (t === tabName) {
-          panel.classList.remove('hidden');
           btn.classList.add('border-champagne', 'text-champagne-light', 'font-semibold');
           btn.classList.remove('border-transparent', 'text-stone-400', 'font-medium');
         } else {
-          panel.classList.add('hidden');
           btn.classList.remove('border-champagne', 'text-champagne-light', 'font-semibold');
           btn.classList.add('border-transparent', 'text-stone-400', 'font-medium');
         }
       });
 
-      if (tabName === 'rules') updateRulesPreviewBox();
+      if (tabName === 'rules') {
+        renderRulesPreview();
+      }
     }
 
     // =========================================================================
-    // 8. ADMIN TAB 1: STOCK, PURCHASE PRICE, 5 FRACTIONS & REPLENISHMENT
+    // 10. ADMIN TAB 1: STOCK, PURCHASE COST, FRACTIONS & SALES DEDUCTION
     // =========================================================================
     function renderAdminTable() {
-      const container = document.getElementById('admin-perfumes-list');
-      const filterText = (document.getElementById('admin-search-input').value || '').toLowerCase().trim();
-      const statusFilter = document.getElementById('admin-status-filter').value;
+      const listContainer = document.getElementById('admin-perfumes-list');
+      const statsEl = document.getElementById('admin-pricing-stats');
+      const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('admin-status-filter')?.value || 'all';
 
-      const pricedCount = perfumes.filter(p => Number(p.bottlePrice) > 0).length;
+      const activeCount = perfumes.filter(p => calculateFractionMetrics(p).isPriced).length;
       const totalRemainingMl = perfumes.reduce((acc, p) => acc + (Number(p.remainingMl) || 0), 0);
-      document.getElementById('admin-pricing-stats').innerHTML =
-        `<strong class="text-champagne">${pricedCount}</strong>/${perfumes.length} precificados • <strong class="text-ivory">${totalRemainingMl} ml</strong> em estoque`;
+      statsEl.innerHTML = `<strong class="text-champagne-light">${activeCount}/${perfumes.length}</strong> ativos • <strong class="text-champagne-light">${totalRemainingMl} ml</strong> em estoque`;
 
-      const rows = perfumes.filter(p => {
-        const matchText = !filterText ||
-          p.name.toLowerCase().includes(filterText) ||
-          p.brand.toLowerCase().includes(filterText);
-        const isPriced = Number(p.bottlePrice) > 0;
-        const rem = Number(p.remainingMl) || 0;
-        const matchStatus = statusFilter === 'all' ||
-          (statusFilter === 'priced' && isPriced) ||
-          (statusFilter === 'unpriced' && !isPriced) ||
-          (statusFilter === 'low' && rem <= 15);
-        return matchText && matchStatus;
+      const filtered = perfumes.filter(p => {
+        const metrics = calculateFractionMetrics(p);
+        const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q);
+        const matchesStatus =
+          statusFilter === 'all' ? true :
+          statusFilter === 'priced' ? metrics.isPriced :
+          statusFilter === 'unpriced' ? !metrics.isPriced :
+          (Number(p.remainingMl) || 0) <= 15;
+        return matchesQuery && matchesStatus;
       });
 
-      container.innerHTML = rows.map(p => {
-        const m = calculateFractionMetrics(p);
-        const hasPrice = m.isPriced;
-        const rem = Number(p.remainingMl) || 0;
-        const total = Math.max(1, Number(p.totalMl) || 100);
-        const sold = Number(p.soldMl) || 0;
-        const pct = Math.max(0, Math.min(100, Math.round((rem / total) * 100)));
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="py-12 text-center text-xs text-stone-500">Nenhum perfume encontrado com esse filtro.</div>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map(p => {
+        const metrics = calculateFractionMetrics(p);
+        const cap = Math.max(1, Number(p.capacityMl) || 100);
+        const rem = Math.max(0, Number(p.remainingMl) || 0);
+        const sold = Math.max(0, Number(p.soldMl) || 0);
+        const pct = Math.min(100, Math.round((rem / cap) * 100));
 
         const fractionsGridHTML = FRACTIONS.map(vol => {
-          const f = m.fractions[vol];
-          if (!hasPrice || !f) {
-            return `
-              <div class="bg-obsidian/70 border border-champagne/10 rounded-xl p-2 text-center">
-                <span class="block text-[10px] font-semibold text-stone-500">${vol} ml</span>
-                <span class="block text-[11px] text-stone-600 mt-1">—</span>
-              </div>
-            `;
-          }
+          const f = metrics.fractions[vol];
           return `
-            <div class="bg-obsidian border ${f.isManual ? 'border-champagne/60' : 'border-champagne/20'} rounded-xl p-2">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold text-champagne-light">${vol} ml</span>
-                ${f.isManual ? `
-                  <button type="button" onclick="clearManualFractionPrice(${p.id}, ${vol})" title="Voltar ao cálculo automático" class="text-[9px] text-champagne hover:text-ivory">
-                    <i class="fa-solid fa-rotate-left"></i>
-                  </button>
-                ` : ''}
+            <div class="bg-obsidian border ${f.isManual ? 'border-champagne/45' : 'border-champagne/15'} rounded-xl p-2 text-center">
+              <div class="flex items-center justify-between text-[10px] mb-1">
+                <span class="font-semibold text-champagne">${vol} ml</span>
+                ${f.isManual
+                  ? `<button type="button" onclick="clearManualFractionPrice(${p.id}, ${vol})" title="Voltar ao cálculo automático" class="text-champagne-light hover:text-red-400"><i class="fa-solid fa-rotate-left text-[9px]"></i></button>`
+                  : `<span class="text-stone-600 text-[9px]">auto</span>`
+                }
               </div>
-              <div class="relative">
-                <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[9px] text-stone-500">R$</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.10"
-                  value="${f.price.toFixed(2)}"
-                  onchange="handleManualFractionPrice(${p.id}, ${vol}, this.value)"
-                  title="Valor de venda ${vol}ml (edite para travar manualmente)"
-                  class="w-full bg-carbon border border-champagne/20 rounded pl-5 pr-1 py-1 text-xs font-bold text-ivory focus:border-champagne focus:outline-none"
-                >
-              </div>
-              <span class="block text-[9px] text-emerald-400 mt-1">Lucro +${formatBRL(f.profit)}</span>
+              <input 
+                type="number" 
+                min="0" 
+                step="0.10" 
+                value="${f.price > 0 ? f.price.toFixed(2) : ''}" 
+                placeholder="0,00"
+                onchange="updateManualFractionPrice(${p.id}, ${vol}, this.value)"
+                class="w-full bg-carbon border border-champagne/20 rounded-lg px-1.5 py-1 text-center text-xs font-semibold ${f.price > 0 ? 'text-ivory' : 'text-stone-600'} focus:border-champagne focus:outline-none"
+              >
+              <span class="block text-[9px] text-stone-500 mt-1">
+                ${f.price > 0 ? `Lucro ${formatBRL(f.profit)}` : '—'}
+              </span>
             </div>
           `;
         }).join('');
@@ -2366,16 +2257,15 @@
         const deductButtonsHTML = FRACTIONS.map(vol => {
           const canDeduct = rem >= vol;
           return `
-            <button
-              type="button"
-              onclick="registerSaleDeduction(${p.id}, ${vol})"
-              ${canDeduct ? '' : 'disabled'}
-              class="px-2 py-1 rounded-lg text-[10px] font-semibold border transition ${
+            <button 
+              type="button" 
+              ${canDeduct ? `onclick="registerFractionSale(${p.id}, ${vol})"` : 'disabled'}
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition ${
                 canDeduct
-                  ? 'bg-obsidian border-champagne/25 text-champagne-light hover:bg-champagne hover:text-obsidian'
-                  : 'bg-obsidian/40 border-stone-800 text-stone-600 cursor-not-allowed'
+                  ? 'bg-obsidian border border-champagne/30 text-champagne-light hover:bg-champagne hover:text-obsidian'
+                  : 'bg-obsidian/40 border border-stone-800 text-stone-600 cursor-not-allowed'
               }"
-              title="Dar baixa de ${vol}ml vendidos"
+              title="Registrar venda de ${vol} ml e abater do frasco"
             >
               -${vol}ml
             </button>
@@ -2383,108 +2273,97 @@
         }).join('');
 
         return `
-          <div class="bg-obsidian/90 border border-champagne/20 rounded-2xl p-4 space-y-3.5">
-            <!-- Top Row: Identity + Purchase Price + Bottle Meta + Replenish -->
-            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div class="bg-[#11100E] border border-champagne/20 rounded-2xl p-4 space-y-3.5">
+            <!-- Top Row: Title + Purchase Inputs + Replenish -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne">${p.brand}</span>
-                  <span class="text-[10px] text-stone-500">• ${p.category} • ${p.gender}</span>
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">${p.brand}</span>
+                  <span class="px-2 py-0.5 rounded bg-obsidian border border-champagne/15 text-[10px] text-stone-400">${p.category} • ${p.gender}</span>
                 </div>
-                <h4 class="font-display text-lg font-semibold text-ivory truncate">${p.name}</h4>
+                <h4 class="font-display text-lg sm:text-xl font-semibold text-ivory truncate">${p.name}</h4>
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
-                <!-- Valor de Compra -->
                 <div>
-                  <label class="block text-[9px] uppercase tracking-wider text-champagne-light mb-0.5">Valor Compra Frasco</label>
-                  <div class="relative">
-                    <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-champagne font-semibold">R$</span>
-                    <input 
-                      type="number" 
-                      min="0" 
-                      step="0.01" 
-                      value="${hasPrice ? p.bottlePrice : ''}" 
-                      placeholder="0,00"
-                      oninput="handleBottlePriceInput(${p.id}, this.value)"
-                      class="w-32 bg-carbon border ${hasPrice ? 'border-emerald-500/50 text-emerald-300' : 'border-champagne/30 text-stone-200'} rounded-xl pl-8 pr-2.5 py-1.5 text-xs font-bold focus:border-champagne focus:outline-none"
-                    >
-                  </div>
-                </div>
-
-                <!-- Capacidade Frasco -->
-                <div>
-                  <label class="block text-[9px] uppercase tracking-wider text-stone-400 mb-0.5">Frasco (ml)</label>
-                  <input 
-                    type="number" 
-                    min="10" 
-                    max="1000" 
-                    step="5" 
-                    value="${total}" 
-                    onchange="handleBottleMetaChange(${p.id}, 'totalMl', this.value)"
-                    class="w-20 bg-carbon border border-champagne/20 rounded-xl px-2.5 py-1.5 text-xs text-stone-200 focus:border-champagne focus:outline-none"
-                  >
-                </div>
-
-                <!-- Volumetria Restante -->
-                <div>
-                  <label class="block text-[9px] uppercase tracking-wider text-stone-400 mb-0.5">Restam (ml)</label>
+                  <label class="block text-[10px] text-stone-400 mb-0.5">Compra Frasco (R$)</label>
                   <input 
                     type="number" 
                     min="0" 
-                    max="2000" 
-                    step="1" 
-                    value="${rem}" 
-                    onchange="handleBottleMetaChange(${p.id}, 'remainingMl', this.value)"
-                    class="w-20 bg-carbon border ${rem <= 15 ? 'border-amber-500/60 text-champagne-light' : 'border-champagne/20 text-ivory'} rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:border-champagne focus:outline-none"
+                    step="0.01" 
+                    value="${metrics.totalBottle > 0 ? metrics.totalBottle : ''}" 
+                    placeholder="0,00"
+                    onchange="updateBottlePurchasePrice(${p.id}, this.value)"
+                    class="w-28 bg-obsidian border border-champagne/35 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ivory focus:border-champagne focus:outline-none"
                   >
                 </div>
 
-                <!-- Custo por ml -->
-                <div class="bg-carbon px-3 py-1.5 rounded-xl border border-champagne/15 text-center min-w-[78px]">
-                  <span class="block text-[9px] uppercase tracking-wider text-stone-500">Custo / ml</span>
-                  <span id="admin-cost-ml-${p.id}" class="text-xs font-mono font-semibold text-stone-200">
-                    ${hasPrice ? formatBRL(m.costPerMl) : '—'}
-                  </span>
+                <div>
+                  <label class="block text-[10px] text-stone-400 mb-0.5">Vol. Frasco (ml)</label>
+                  <input 
+                    type="number" 
+                    min="1" 
+                    max="1000" 
+                    value="${cap}" 
+                    onchange="updatePerfumeField(${p.id}, 'capacityMl', this.value)"
+                    class="w-20 bg-obsidian border border-champagne/20 rounded-lg px-2 py-1.5 text-center text-xs text-stone-200 focus:border-champagne focus:outline-none"
+                  >
                 </div>
 
-                <!-- Botão Repor Frasco -->
-                <button
-                  type="button"
-                  onclick="openReplenishModal(${p.id})"
-                  class="px-3 py-2 rounded-xl bg-champagne/15 border border-champagne/40 text-champagne-light hover:bg-champagne hover:text-obsidian text-xs font-semibold transition flex items-center gap-1.5 self-end"
-                  title="Repor volumetria deste perfume"
-                >
-                  <i class="fa-solid fa-rotate"></i>
-                  <span>Repor Frasco</span>
-                </button>
+                <div>
+                  <label class="block text-[10px] text-stone-400 mb-0.5">Restante (ml)</label>
+                  <input 
+                    type="number" 
+                    min="0" 
+                    max="1000" 
+                    value="${rem}" 
+                    onchange="updatePerfumeField(${p.id}, 'remainingMl', this.value)"
+                    class="w-20 bg-obsidian border border-champagne/20 rounded-lg px-2 py-1.5 text-center text-xs font-semibold ${rem <= 15 ? 'text-champagne-light' : 'text-stone-200'} focus:border-champagne focus:outline-none"
+                  >
+                </div>
 
-                <!-- Excluir -->
-                <button
-                  type="button"
-                  onclick="deletePerfume(${p.id})"
-                  title="Remover perfume"
-                  class="w-8 h-8 rounded-xl bg-carbon border border-red-500/20 text-stone-500 hover:text-red-400 hover:border-red-500/50 transition self-end flex items-center justify-center"
-                >
-                  <i class="fa-regular fa-trash-can text-xs"></i>
-                </button>
+                <div class="pt-3.5 flex items-center gap-1.5">
+                  <button 
+                    type="button" 
+                    onclick="openReplenishModal(${p.id})" 
+                    class="px-3 py-1.5 rounded-lg bg-champagne/15 border border-champagne/40 text-champagne-light hover:bg-champagne hover:text-obsidian text-xs font-semibold transition flex items-center gap-1.5"
+                  >
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Repor Frasco</span>
+                  </button>
+                  <button 
+                    type="button" 
+                    onclick="deletePerfume(${p.id})" 
+                    title="Remover perfume"
+                    class="p-2 rounded-lg bg-obsidian border border-stone-800 text-stone-500 hover:text-red-400 transition"
+                  >
+                    <i class="fa-regular fa-trash-can text-xs"></i>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Middle Row: 5 Fractions Pricing (2ml, 3ml, 5ml, 10ml, 15ml) -->
-            <div id="admin-fractions-box-${p.id}" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              ${fractionsGridHTML}
+            <!-- Middle Row: 5 Fractions Prices -->
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-stone-400 mb-1.5">
+                <span>Preços das Frações (editáveis individualmente):</span>
+                <span>Custo por ml: <strong class="text-champagne-light">${metrics.totalBottle > 0 ? formatBRL(metrics.costPerMl) : '—'}</strong></span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${fractionsGridHTML}
+              </div>
             </div>
 
-            <!-- Bottom Row: Stock Progress & Quick Sale Deduction (-2, -3, -5, -10, -15 ml) -->
+            <!-- Bottom Row: Stock Progress & Quick Sale Deduction -->
             <div class="pt-2.5 border-t border-champagne/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="flex items-center gap-3 flex-1">
-                <div class="w-28 sm:w-36 h-1.5 bg-stone-900 rounded-full overflow-hidden shrink-0">
+              <div class="flex-1 max-w-md">
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-stone-400">Estoque: <strong class="text-ivory">${rem} ml</strong> de ${cap} ml</span>
+                  <span class="text-stone-500">Vendido acumulado: <strong class="text-champagne-light">${sold} ml</strong></span>
+                </div>
+                <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
                   <div class="h-full champagne-gradient-bg rounded-full" style="width: ${pct}%"></div>
                 </div>
-                <span class="text-[11px] text-stone-400">
-                  Disponível: <strong class="text-ivory">${rem} ml</strong> • Vendido acumulado: <strong class="text-champagne-light">${sold} ml</strong>
-                </span>
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5">
@@ -2497,127 +2376,83 @@
       }).join('');
     }
 
-    function handleBottlePriceInput(id, rawVal) {
-      const idx = perfumes.findIndex(p => p.id === id);
+    function updateBottlePurchasePrice(perfumeId, rawValue) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
       if (idx === -1) return;
-
-      const parsed = parseFloat(rawVal);
-      perfumes[idx].bottlePrice = (!isNaN(parsed) && parsed > 0) ? parsed : 0;
+      const numeric = parseFloat(rawValue);
+      perfumes[idx].totalBottlePrice = isNaN(numeric) || numeric < 0 ? 0 : numeric;
       savePerfumesToStorage();
-
-      const m = calculateFractionMetrics(perfumes[idx]);
-      const costEl = document.getElementById(`admin-cost-ml-${id}`);
-      const fracBoxEl = document.getElementById(`admin-fractions-box-${id}`);
-
-      if (costEl) costEl.textContent = m.isPriced ? formatBRL(m.costPerMl) : '—';
-      if (fracBoxEl) {
-        fracBoxEl.innerHTML = FRACTIONS.map(vol => {
-          const f = m.fractions[vol];
-          if (!m.isPriced || !f) {
-            return `
-              <div class="bg-obsidian/70 border border-champagne/10 rounded-xl p-2 text-center">
-                <span class="block text-[10px] font-semibold text-stone-500">${vol} ml</span>
-                <span class="block text-[11px] text-stone-600 mt-1">—</span>
-              </div>
-            `;
-          }
-          return `
-            <div class="bg-obsidian border ${f.isManual ? 'border-champagne/60' : 'border-champagne/20'} rounded-xl p-2">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold text-champagne-light">${vol} ml</span>
-              </div>
-              <div class="relative">
-                <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[9px] text-stone-500">R$</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.10"
-                  value="${f.price.toFixed(2)}"
-                  onchange="handleManualFractionPrice(${id}, ${vol}, this.value)"
-                  class="w-full bg-carbon border border-champagne/20 rounded pl-5 pr-1 py-1 text-xs font-bold text-ivory focus:border-champagne focus:outline-none"
-                >
-              </div>
-              <span class="block text-[9px] text-emerald-400 mt-1">Lucro +${formatBRL(f.profit)}</span>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const pricedCount = perfumes.filter(p => Number(p.bottlePrice) > 0).length;
-      const totalRemainingMl = perfumes.reduce((acc, p) => acc + (Number(p.remainingMl) || 0), 0);
-      document.getElementById('admin-pricing-stats').innerHTML =
-        `<strong class="text-champagne">${pricedCount}</strong>/${perfumes.length} precificados • <strong class="text-ivory">${totalRemainingMl} ml</strong> em estoque`;
-
-      renderCatalog();
+      renderAdminTable();
+      showToast(`Valor de compra de <strong>${perfumes[idx].name}</strong> atualizado.`);
     }
 
-    function handleManualFractionPrice(id, volume, rawVal) {
-      const idx = perfumes.findIndex(p => p.id === id);
+    function updatePerfumeField(perfumeId, field, value) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
       if (idx === -1) return;
-      if (!perfumes[idx].customPrices) perfumes[idx].customPrices = {};
+      perfumes[idx][field] = Math.max(0, Number(value) || 0);
+      ensureValidSelectedVolume(perfumes[idx]);
+      savePerfumesToStorage();
+      renderAdminTable();
+    }
 
-      const val = parseFloat(rawVal);
-      if (!isNaN(val) && val > 0) {
-        perfumes[idx].customPrices[volume] = val;
+    function updateManualFractionPrice(perfumeId, volume, rawValue) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
+      if (idx === -1) return;
+      if (!perfumes[idx].manualPrices) perfumes[idx].manualPrices = {};
+
+      if (rawValue === '' || rawValue === null) {
+        delete perfumes[idx].manualPrices[volume];
       } else {
-        delete perfumes[idx].customPrices[volume];
+        const num = parseFloat(rawValue);
+        if (!isNaN(num) && num > 0) {
+          perfumes[idx].manualPrices[volume] = num;
+        } else {
+          delete perfumes[idx].manualPrices[volume];
+        }
       }
-
       savePerfumesToStorage();
       renderAdminTable();
-      renderCatalog();
     }
 
-    function clearManualFractionPrice(id, volume) {
-      const idx = perfumes.findIndex(p => p.id === id);
-      if (idx === -1 || !perfumes[idx].customPrices) return;
-      delete perfumes[idx].customPrices[volume];
+    function clearManualFractionPrice(perfumeId, volume) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
+      if (idx === -1) return;
+      if (perfumes[idx].manualPrices) {
+        delete perfumes[idx].manualPrices[volume];
+      }
       savePerfumesToStorage();
       renderAdminTable();
-      renderCatalog();
+      showToast(`Fração ${volume} ml voltou ao cálculo automático.`);
     }
 
-    function handleBottleMetaChange(id, field, rawVal) {
-      const idx = perfumes.findIndex(p => p.id === id);
+    function registerFractionSale(perfumeId, volume) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
       if (idx === -1) return;
-      const val = parseFloat(rawVal);
-      if (!isNaN(val) && val >= 0) {
-        perfumes[idx][field] = val;
-        ensureValidSelectedVolume(perfumes[idx]);
-        savePerfumesToStorage();
-        renderAdminTable();
-        renderCatalog();
-      }
-    }
+      const p = perfumes[idx];
+      const currentRem = Number(p.remainingMl) || 0;
 
-    function registerSaleDeduction(id, mlSold) {
-      const idx = perfumes.findIndex(p => p.id === id);
-      if (idx === -1) return;
-      const currentRem = Number(perfumes[idx].remainingMl) || 0;
-      if (currentRem < mlSold) {
+      if (currentRem < volume) {
         showToast('Volumetria insuficiente no frasco.', 'error');
         return;
       }
 
-      perfumes[idx].remainingMl = Math.max(0, currentRem - mlSold);
-      perfumes[idx].soldMl = (Number(perfumes[idx].soldMl) || 0) + mlSold;
-      ensureValidSelectedVolume(perfumes[idx]);
-
+      p.remainingMl = currentRem - volume;
+      p.soldMl = (Number(p.soldMl) || 0) + volume;
+      ensureValidSelectedVolume(p);
       savePerfumesToStorage();
       renderAdminTable();
-      renderCatalog();
-      showToast(`Baixa registrada: <strong>-${mlSold} ml</strong> em <strong>${perfumes[idx].name}</strong> (Restam ${perfumes[idx].remainingMl} ml).`);
+      showToast(`Venda de <strong>${volume} ml</strong> de <strong>${p.name}</strong> abatida! Restam ${p.remainingMl} ml.`);
     }
 
-    // Replenish Bottle Modal
-    function openReplenishModal(id) {
-      const p = perfumes.find(item => item.id === id);
+    // Replenish Bottle Modal Controls
+    function openReplenishModal(perfumeId) {
+      const p = perfumes.find(item => item.id === perfumeId);
       if (!p) return;
       document.getElementById('replenish-perfume-id').value = p.id;
       document.getElementById('replenish-perfume-title').textContent = `${p.brand} — ${p.name}`;
-      document.getElementById('replenish-current-ml').textContent = `${p.remainingMl} ml`;
-      document.getElementById('replenish-ml-input').value = p.totalMl || 100;
-      document.getElementById('replenish-price-input').value = '';
+      document.getElementById('replenish-current-ml').textContent = `${p.remainingMl} ml (Capacidade: ${p.capacityMl} ml)`;
+      document.getElementById('replenish-ml-input').value = p.capacityMl || 100;
+      document.getElementById('replenish-price-input').value = p.totalBottlePrice > 0 ? p.totalBottlePrice : '';
       document.getElementById('replenish-modal').classList.remove('hidden');
     }
 
@@ -2628,33 +2463,33 @@
     function confirmReplenishBottle(event) {
       event.preventDefault();
       const id = Number(document.getElementById('replenish-perfume-id').value);
+      const mode = document.getElementById('replenish-mode').value;
+      const addedMl = Math.max(1, Number(document.getElementById('replenish-ml-input').value) || 100);
+      const newPriceRaw = document.getElementById('replenish-price-input').value;
+
       const idx = perfumes.findIndex(p => p.id === id);
       if (idx === -1) return;
 
-      const mode = document.getElementById('replenish-mode').value;
-      const addMl = Math.max(1, parseFloat(document.getElementById('replenish-ml-input').value) || 100);
-      const newPrice = parseFloat(document.getElementById('replenish-price-input').value);
-
-      if (mode === 'replace') {
-        perfumes[idx].totalMl = addMl;
-        perfumes[idx].remainingMl = addMl;
-      } else {
-        perfumes[idx].remainingMl = (Number(perfumes[idx].remainingMl) || 0) + addMl;
-        if (perfumes[idx].remainingMl > (Number(perfumes[idx].totalMl) || 100)) {
-          perfumes[idx].totalMl = perfumes[idx].remainingMl;
+      const p = perfumes[idx];
+      if (mode === 'add') {
+        p.remainingMl = (Number(p.remainingMl) || 0) + addedMl;
+        if (p.remainingMl > p.capacityMl) {
+          p.capacityMl = p.remainingMl;
         }
+      } else {
+        p.capacityMl = addedMl;
+        p.remainingMl = addedMl;
       }
 
-      if (!isNaN(newPrice) && newPrice > 0) {
-        perfumes[idx].bottlePrice = newPrice;
+      if (newPriceRaw !== '' && !isNaN(parseFloat(newPriceRaw)) && parseFloat(newPriceRaw) > 0) {
+        p.totalBottlePrice = parseFloat(newPriceRaw);
       }
 
-      ensureValidSelectedVolume(perfumes[idx]);
+      ensureValidSelectedVolume(p);
       savePerfumesToStorage();
-      closeReplenishModal();
       renderAdminTable();
-      renderCatalog();
-      showToast(`Estoque de <strong>${perfumes[idx].name}</strong> reposto para <strong>${perfumes[idx].remainingMl} ml</strong>!`);
+      closeReplenishModal();
+      showToast(`Estoque de <strong>${p.name}</strong> reposto para <strong>${p.remainingMl} ml</strong>!`);
     }
 
     function toggleNewPerfumeForm() {
@@ -2671,96 +2506,99 @@
 
       if (!brand || !name) return;
 
-      const maxId = perfumes.reduce((max, p) => Math.max(max, p.id), 0);
-      const newPerfume = {
-        id: maxId + 1,
+      const nextId = perfumes.length > 0 ? Math.max(...perfumes.map(p => p.id)) + 1 : 1;
+      perfumes.unshift({
+        id: nextId,
         brand,
         name,
         category,
         gender,
-        bottlePrice: totalPrice > 0 ? totalPrice : 0,
+        capacityMl: 100,
         remainingMl: 100,
-        totalMl: 100,
         soldMl: 0,
-        customPrices: {},
-        notes: "Fragrância selecionada Decants Grife"
-      };
+        totalBottlePrice: totalPrice,
+        manualPrices: {},
+        notes: 'Fragrância adicionada ao acervo Decants Grife'
+      });
 
-      perfumes.unshift(newPerfume);
-      selectedVolumes[newPerfume.id] = 5;
       savePerfumesToStorage();
+      renderAdminTable();
 
       document.getElementById('new-brand').value = '';
       document.getElementById('new-name').value = '';
       document.getElementById('new-total-price').value = '';
       toggleNewPerfumeForm();
-
-      renderAdminTable();
-      renderCatalog();
       showToast(`<strong>${brand} - ${name}</strong> adicionado ao acervo!`);
     }
 
-    function deletePerfume(id) {
-      const p = perfumes.find(item => item.id === id);
-      if (!p) return;
-      perfumes = perfumes.filter(item => item.id !== id);
+    function deletePerfume(perfumeId) {
+      const idx = perfumes.findIndex(p => p.id === perfumeId);
+      if (idx === -1) return;
+      const removed = perfumes.splice(idx, 1)[0];
       savePerfumesToStorage();
       renderAdminTable();
-      renderCatalog();
-      showToast(`${p.name} removido.`);
+      showToast(`<strong>${removed.name}</strong> removido do catálogo.`);
     }
 
     // =========================================================================
-    // 9. ADMIN TAB 2: PRICING RULES (2, 3, 5, 10, 15 ML)
+    // 11. ADMIN TAB 2: PRICING RULES (2, 3, 5, 10, 15 ML)
     // =========================================================================
     function populateRulesFields() {
       FRACTIONS.forEach(vol => {
         const el = document.getElementById(`rule-supply-${vol}`);
         if (el) el.value = config.supplies?.[vol] ?? DEFAULT_CONFIG.supplies[vol];
       });
-      document.getElementById('rule-multiplier').value = config.multiplier;
-      document.getElementById('rule-min-price').value = config.minPrice;
-      document.getElementById('rule-round-90').checked = !!config.roundTo90;
-      updateRulesPreviewBox();
+      document.getElementById('rule-multiplier').value = config.multiplier ?? 2.0;
+      document.getElementById('rule-min-price').value = config.minPrice ?? 19.90;
+      document.getElementById('rule-round-90').checked = config.roundTo90 !== false;
+      renderRulesPreview();
     }
 
-    function updateRulesPreviewBox() {
-      const sample = { bottlePrice: 250, totalMl: 100, customPrices: {} };
-      const m = calculateFractionMetrics(sample);
-      const box = document.getElementById('rules-preview-box');
-      if (!box) return;
+    function applyPricingRules() {
+      FRACTIONS.forEach(vol => {
+        const val = parseFloat(document.getElementById(`rule-supply-${vol}`).value);
+        config.supplies[vol] = isNaN(val) ? 0 : val;
+      });
+      config.multiplier = Math.max(1, parseFloat(document.getElementById('rule-multiplier').value) || 2.0);
+      config.minPrice = Math.max(0, parseFloat(document.getElementById('rule-min-price').value) || 0);
+      config.roundTo90 = document.getElementById('rule-round-90').checked;
 
-      box.innerHTML = FRACTIONS.map(vol => {
-        const f = m.fractions[vol];
+      saveConfigToStorage();
+      renderPerfumes();
+      renderAdminTable();
+      renderRulesPreview();
+      showToast('Regras aplicadas e todas as frações recalculadas!');
+    }
+
+    function renderRulesPreview() {
+      const previewBox = document.getElementById('rules-preview-box');
+      if (!previewBox) return;
+      const sampleCostPerMl = 2.50;
+      const mult = Math.max(1, parseFloat(document.getElementById('rule-multiplier')?.value) || config.multiplier || 2.0);
+      const minP = Math.max(0, parseFloat(document.getElementById('rule-min-price')?.value) || config.minPrice || 0);
+      const round90 = document.getElementById('rule-round-90') ? document.getElementById('rule-round-90').checked : config.roundTo90;
+
+      previewBox.innerHTML = FRACTIONS.map(vol => {
+        const supInput = document.getElementById(`rule-supply-${vol}`);
+        const sup = supInput ? (parseFloat(supInput.value) || 0) : (Number(config.supplies?.[vol]) || 0);
+        const unitCost = (sampleCostPerMl * vol) + sup;
+        let val = Math.max(unitCost * mult, minP);
+        if (round90) {
+          const intP = Math.floor(val);
+          val = (val - intP) > 0.90 ? (intP + 1) + 0.90 : intP + 0.90;
+        }
         return `
-          <div class="bg-carbon p-3 rounded-xl border border-champagne/20">
-            <span class="block text-champagne font-semibold">${vol} ml</span>
-            <span class="font-display text-lg font-bold text-ivory">${formatBRL(f.price)}</span>
-            <span class="block text-[10px] text-emerald-400 mt-0.5">Lucro +${formatBRL(f.profit)}</span>
+          <div class="bg-carbon p-3 rounded-xl border border-champagne/15 text-center">
+            <span class="block text-stone-400 text-[10px] uppercase tracking-wider">Decant ${vol} ml</span>
+            <strong class="text-champagne-light text-sm font-bold block mt-1">${formatBRL(val)}</strong>
+            <span class="text-stone-500 text-[10px]">Custo: ${formatBRL(unitCost)}</span>
           </div>
         `;
       }).join('');
     }
 
-    function applyPricingRules() {
-      if (!config.supplies) config.supplies = {};
-      FRACTIONS.forEach(vol => {
-        const el = document.getElementById(`rule-supply-${vol}`);
-        config.supplies[vol] = Math.max(0, parseFloat(el?.value) || 0);
-      });
-      config.multiplier = Math.max(1, parseFloat(document.getElementById('rule-multiplier').value) || 1);
-      config.minPrice = Math.max(0, parseFloat(document.getElementById('rule-min-price').value) || 0);
-      config.roundTo90 = document.getElementById('rule-round-90').checked;
-
-      saveConfigToStorage();
-      updateRulesPreviewBox();
-      renderAdminTable();
-      renderCatalog();
-      showToast('Regras aplicadas e todas as frações recalculadas!');
-    }
-
     // =========================================================================
-    // 10. ADMIN TAB 3: PIX, CNPJ, VIP GROUP & BACKUP
+    // 12. ADMIN TAB 3: PIX, CNPJ, VIP GROUP & BACKUP
     // =========================================================================
     function populateSettingsFields() {
       document.getElementById('admin-company-name').value = config.companyName || 'Decants Grife';
@@ -2768,8 +2606,8 @@
       document.getElementById('admin-pix-type').value = config.pixType || 'CNPJ';
       document.getElementById('admin-pix-key').value = config.pixKey || '68610750000119';
       document.getElementById('admin-pix-holder').value = config.pixHolder || 'Decants Grife';
-      document.getElementById('admin-whatsapp-number').value = config.whatsappNumber || '';
-      document.getElementById('admin-vip-link').value = config.vipGroupLink || DEFAULT_CONFIG.vipGroupLink;
+      document.getElementById('admin-whatsapp-number').value = sanitizeWhatsAppNumber(config.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER);
+      document.getElementById('admin-vip-link').value = config.groupLink || config.vipGroupLink || DIRECT_GROUP_INVITE_LINK;
       document.getElementById('admin-firebase-url').value = config.firebaseRtdbUrl || '';
       document.getElementById('admin-new-password').value = '';
     }
@@ -2780,8 +2618,10 @@
       config.pixType = document.getElementById('admin-pix-type').value;
       config.pixKey = document.getElementById('admin-pix-key').value.trim() || DEFAULT_CONFIG.pixKey;
       config.pixHolder = document.getElementById('admin-pix-holder').value.trim() || DEFAULT_CONFIG.pixHolder;
-      config.whatsappNumber = document.getElementById('admin-whatsapp-number').value.trim() || DEFAULT_CONFIG.whatsappNumber;
-      config.vipGroupLink = document.getElementById('admin-vip-link').value.trim() || DEFAULT_CONFIG.vipGroupLink;
+      config.whatsappNumber = sanitizeWhatsAppNumber(document.getElementById('admin-whatsapp-number').value.trim() || OFFICIAL_WHATSAPP_NUMBER);
+      const updatedGroupLink = document.getElementById('admin-vip-link').value.trim() || DIRECT_GROUP_INVITE_LINK;
+      config.groupLink = updatedGroupLink;
+      config.vipGroupLink = updatedGroupLink;
       config.firebaseRtdbUrl = document.getElementById('admin-firebase-url').value.trim();
 
       const newPass = document.getElementById('admin-new-password').value.trim();
@@ -2790,56 +2630,32 @@
       }
 
       saveConfigToStorage();
+      updateCloudStatusBadge();
       document.getElementById('admin-new-password').value = '';
       showToast('Configurações de CNPJ, PIX, WhatsApp e Nuvem salvas!');
     }
 
-    function saveStoreSettings() {
-      config.companyName = document.getElementById('admin-company-name').value.trim() || DEFAULT_CONFIG.companyName;
-      config.cnpj = document.getElementById('admin-cnpj').value.trim() || DEFAULT_CONFIG.cnpj;
-      config.pixType = document.getElementById('admin-pix-type').value;
-      config.pixKey = document.getElementById('admin-pix-key').value.trim() || DEFAULT_CONFIG.pixKey;
-      config.pixHolder = document.getElementById('admin-pix-holder').value.trim() || DEFAULT_CONFIG.pixHolder;
-      config.whatsappNumber = document.getElementById('admin-whatsapp-number').value.trim() || DEFAULT_CONFIG.whatsappNumber;
-      config.vipGroupLink = document.getElementById('admin-vip-link').value.trim() || DEFAULT_CONFIG.vipGroupLink;
-
-      const newPass = document.getElementById('admin-new-password').value.trim();
-      if (newPass.length >= 4) {
-        config.adminPassword = newPass;
-      }
-
-      saveConfigToStorage();
-      document.getElementById('admin-new-password').value = '';
-      showToast('Configurações de CNPJ, PIX e WhatsApp salvas!');
-    }
-
-    function resetAllPricesToBlank() {
-      perfumes.forEach(p => {
-        p.bottlePrice = 0;
-        p.customPrices = {};
-      });
+    function resetAllPricesToDefault() {
+      perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
       savePerfumesToStorage();
       renderAdminTable();
-      renderCatalog();
-      showToast('Todos os valores foram zerados (Sob Consulta).');
+      showToast('Valores e estoques restaurados para o padrão do catálogo.');
     }
 
     function exportCatalogJSON() {
-      const payload = {
-        brand: "Decants Grife",
-        cnpj: config.cnpj,
+      const backup = {
         exportedAt: new Date().toISOString(),
         config,
         perfumes
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `decants-grife-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `decants-grife-catalogo-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON exportado!');
+      showToast('Arquivo de backup exportado.');
     }
 
     function importCatalogJSON(event) {
@@ -2847,73 +2663,29 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.perfumes)) {
+          if (data.perfumes && Array.isArray(data.perfumes)) {
             perfumes = data.perfumes;
             savePerfumesToStorage();
           }
           if (data.config) {
-            config = {
-              ...DEFAULT_CONFIG,
-              ...data.config,
-              supplies: { ...DEFAULT_CONFIG.supplies, ...(data.config.supplies || {}) }
-            };
+            config = { ...config, ...data.config };
             saveConfigToStorage();
           }
+          renderAdminTable();
           populateRulesFields();
           populateSettingsFields();
-          renderAdminTable();
-          renderCatalog();
-          showToast('Backup restaurado com sucesso!');
+          showToast('Backup importado com sucesso!');
         } catch (err) {
           showToast('Arquivo JSON inválido.', 'error');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
     }
 
-    // =========================================================================
-    // 11. INITIALIZATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      setCategoryFilter('Todos');
-      setGenderFilter('Todos');
-      updateCartUI();
-
-      // Pull live state from Firebase Realtime Database if configured
-      if (!isViewingSharedLink && (config.firebaseRtdbUrl || DEFAULT_CONFIG.firebaseRtdbUrl)) {
-        fetchStateFromFirebaseCloud();
-      }
-
-      const searchInput = document.getElementById('search-input');
-      const clearBtn = document.getElementById('clear-search-btn');
-
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        if (searchQuery.length > 0) {
-          clearBtn.classList.remove('hidden');
-        } else {
-          clearBtn.classList.add('hidden');
-        }
-        renderCatalog();
-      });
-
-      const customerNameInput = document.getElementById('customer-name-input');
-      if (customerNameInput) {
-        customerNameInput.addEventListener('input', () => updateCartUI());
-      }
-
-      document.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-          e.preventDefault();
-          requestAdminAccess();
-        }
-      });
-    });
+    window.addEventListener('DOMContentLoaded', initAppState);
   </script>
 </body>
 </html>
