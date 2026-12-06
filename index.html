@@ -8,10 +8,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- LZ-String Compression for Shareable Catalog URLs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
-  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -34,7 +34,7 @@
           },
           fontFamily: {
             display: ['Cormorant Garamond', 'serif'],
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           boxShadow: {
             'champagne-glow': '0 0 28px rgba(184, 151, 88, 0.10)',
@@ -49,7 +49,7 @@
     body {
       background-color: #070707;
       color: #F2EFE9;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -676,19 +676,22 @@
             <i class="fa-solid fa-crown"></i>
           </div>
           <div>
-            <h3 class="font-display font-semibold text-lg sm:text-xl text-champagne-light tracking-wide">PAINEL DO ADMINISTRADOR — DECANTS GRIFE</h3>
-            <p class="text-[11px] sm:text-xs text-stone-400 font-light">Gerencie valor de compra, frações (2, 3, 5, 10, 15 ml), baixa de vendas e compartilhamento.</p>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-semibold text-lg sm:text-xl text-champagne-light tracking-wide">PAINEL DO ADMINISTRADOR — DECANTS GRIFE</h3>
+              <span id="cloud-sync-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950/60 border border-emerald-500/40 text-emerald-300"></span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-stone-400 font-light">Gerencie valor de compra, frações (2, 3, 5, 10, 15 ml), baixa de vendas e publicação permanente.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button 
             type="button"
-            onclick="copyShareableCatalogUrl()" 
+            onclick="downloadPermanentIndexHtml()" 
             class="px-3.5 py-2 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs flex items-center gap-1.5 hover:brightness-105 transition shadow-champagne-glow"
-            title="Copia o link do site já contendo todos os preços e estoques atuais para enviar aos clientes"
+            title="Baixa o arquivo index.html com todos os preços e estoques atuais gravados fixos no código"
           >
-            <i class="fa-solid fa-link"></i>
-            <span>Copiar Link da Vitrine (Com Preços & Estoque)</span>
+            <i class="fa-solid fa-file-code"></i>
+            <span>Baixar index.html com Valores Fixos no Código</span>
           </button>
           <button onclick="logoutAdmin()" title="Bloquear Painel" class="px-3 py-2 rounded-xl bg-graphite text-stone-400 hover:text-champagne text-xs font-medium transition flex items-center gap-1.5">
             <i class="fa-solid fa-lock"></i>
@@ -907,30 +910,62 @@
                 <input type="password" id="admin-new-password" placeholder="Nova senha (mín. 4 caracteres)" class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:border-champagne focus:outline-none">
               </div>
             </div>
+          </div>
 
-            <div class="pt-2 flex justify-end">
+          <!-- Cloud Real-Time Sync (Firebase RTDB) -->
+          <div class="bg-obsidian border border-champagne/25 rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-semibold text-base text-champagne-light uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up text-champagne"></i>
+                <span>Sincronização em Tempo Real na Nuvem</span>
+              </h4>
+              <span id="cloud-settings-status" class="text-[11px] text-stone-400">Opcional</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-stone-300 mb-1">URL do Banco Firebase Realtime Database (Opcional - Sincronização Automática)</label>
+              <input 
+                type="url" 
+                id="admin-firebase-url" 
+                placeholder="https://seu-projeto-default-rtdb.firebaseio.com" 
+                class="w-full bg-carbon border border-champagne/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory font-mono focus:border-champagne focus:outline-none"
+              >
+            </div>
+
+            <div class="bg-carbon/90 border border-champagne/15 rounded-xl p-3.5 text-[11px] text-stone-400 space-y-1 leading-relaxed font-light">
+              <p><strong class="text-champagne-light font-medium">1.</strong> No Console do Firebase do seu projeto, acesse <em>Criação → Realtime Database</em> e copie a URL do banco (ex: <code class="text-stone-300">https://seu-projeto-default-rtdb.firebaseio.com</code>).</p>
+              <p><strong class="text-champagne-light font-medium">2.</strong> Na aba <em>Regras</em> do Realtime Database, defina <code class="text-stone-300">".read": true, ".write": true</code> (ou restrinja a gravação) e cole a URL acima.</p>
+              <p><strong class="text-champagne-light font-medium">3.</strong> Sempre que você salvar preços, abater vendas ou repor estoque, o sistema envia um <code class="text-stone-300">PUT</code> automático e qualquer cliente que abrir o link limpo do site recebe os preços atualizados na hora!</p>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="pushStateToFirebaseCloud(true)" class="px-4 py-2 rounded-xl bg-carbon border border-champagne/35 text-champagne-light text-xs font-semibold hover:bg-champagne/10 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Forçar Sincronização na Nuvem Agora</span>
+              </button>
+
               <button onclick="saveStoreSettings()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
                 Salvar Todas as Configurações
               </button>
             </div>
           </div>
 
-          <!-- Backup & Restore -->
+          <!-- Permanent HTML Generator & Backup -->
           <div class="bg-obsidian border border-champagne/20 rounded-2xl p-5 space-y-4">
             <div>
-              <h4 class="font-display font-semibold text-base text-champagne-light uppercase tracking-wider">Publicação Permanente, Link Compartilhável & Backup</h4>
-              <p class="text-xs text-stone-400 mt-1 font-light">Compartilhe a vitrine precificada instantaneamente via link ou baixe o arquivo <code class="text-champagne-light">index.html</code> atualizado para hospedar como padrão permanente.</p>
+              <h4 class="font-display font-semibold text-base text-champagne-light uppercase tracking-wider">Publicação Permanente no Código & Backup</h4>
+              <p class="text-xs text-stone-400 mt-1 font-light">Gere o arquivo <code class="text-champagne-light">index.html</code> com todos os valores atuais gravados diretamente no código-fonte para subir na hospedagem, ou copie o link direto da vitrine.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <button type="button" onclick="copyShareableCatalogUrl()" class="px-4 py-2.5 rounded-xl champagne-gradient-bg text-obsidian text-xs font-semibold hover:brightness-105 transition flex items-center gap-2 shadow-champagne-glow">
-                <i class="fa-solid fa-share-nodes"></i>
-                <span>Copiar Link da Vitrine (Com Preços & Estoque)</span>
+              <button type="button" onclick="downloadPermanentIndexHtml()" class="px-4 py-2.5 rounded-xl champagne-gradient-bg text-obsidian text-xs font-semibold hover:brightness-105 transition flex items-center gap-2 shadow-champagne-glow">
+                <i class="fa-solid fa-file-code"></i>
+                <span>Baixar index.html com Valores Fixos no Código</span>
               </button>
 
-              <button type="button" onclick="downloadPermanentIndexHtml()" class="px-4 py-2.5 rounded-xl bg-champagne/15 border border-champagne/50 text-champagne-light text-xs font-semibold hover:bg-champagne hover:text-obsidian transition flex items-center gap-2">
-                <i class="fa-solid fa-file-code"></i>
-                <span>Baixar index.html Atualizado (Padrão Permanente)</span>
+              <button type="button" onclick="copyShareableCatalogUrl()" class="px-4 py-2.5 rounded-xl bg-champagne/15 border border-champagne/45 text-champagne-light text-xs font-semibold hover:bg-champagne hover:text-obsidian transition flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Copiar Link Direto (Com Preços & Estoque)</span>
               </button>
 
               <button onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-carbon border border-champagne/30 text-champagne-light text-xs font-semibold hover:bg-champagne/10 transition flex items-center gap-2">
@@ -945,7 +980,7 @@
               </label>
 
               <button onclick="resetAllPricesToBlank()" class="px-4 py-2.5 rounded-xl bg-red-950/35 border border-red-500/25 text-red-300 text-xs font-medium hover:bg-red-950/60 transition sm:ml-auto">
-                Zerar Valores (Sob Consulta)
+                Zerar Todos os Valores
               </button>
             </div>
           </div>
@@ -955,11 +990,11 @@
 
       <!-- Modal Footer -->
       <div class="p-4 bg-obsidian border-t border-champagne/20 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs text-stone-400 font-light"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Alterações salvas e sincronizadas no link compartilhável</span>
+        <span id="admin-footer-sync-note" class="text-xs text-stone-400 font-light"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Valores prontos para exportar no index.html ou sincronizar na nuvem</span>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="copyShareableCatalogUrl()" class="px-4 py-2.5 rounded-xl bg-carbon border border-champagne/40 text-champagne-light font-semibold text-xs hover:bg-champagne/10 transition flex items-center gap-1.5">
-            <i class="fa-regular fa-copy"></i>
-            <span>Copiar Link da Vitrine</span>
+          <button type="button" onclick="downloadPermanentIndexHtml()" class="px-4 py-2.5 rounded-xl bg-carbon border border-champagne/40 text-champagne-light font-semibold text-xs hover:bg-champagne/10 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-code"></i>
+            <span>Baixar index.html Fixo</span>
           </button>
           <button onclick="closeAdminModal()" class="px-6 py-2.5 rounded-xl champagne-gradient-bg text-obsidian font-semibold text-xs hover:brightness-105 transition">
             Concluir
@@ -971,10 +1006,11 @@
 
   <script>
     // =========================================================================
-    // 1. INITIAL CONFIGURATION & 36-PERFUME CATALOG
+    // 1. INITIAL CONFIGURATION & 36-PERFUME CATALOG (PRE-PRICED BY DEFAULT)
     // =========================================================================
     const FRACTIONS = [2, 3, 5, 10, 15];
 
+    /*__DEFAULT_STATE_START__*/
     const DEFAULT_CONFIG = {
       whatsappNumber: "5531999999999",
       vipGroupLink: "https://chat.whatsapp.com/KDFLquFGmGb9CQxWqhGQPp",
@@ -984,6 +1020,7 @@
       pixType: "CNPJ",
       pixKey: "68610750000119",
       pixHolder: "Decants Grife",
+      firebaseRtdbUrl: "",
       supplies: {
         2: 3.50,
         3: 3.80,
@@ -997,50 +1034,51 @@
     };
 
     const DEFAULT_PERFUMES = [
-      { id: 1, brand: "Lattafa", name: "Asad", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Baunilha, tabaco, pimenta preta, âmbar, especiado quente" },
-      { id: 2, brand: "Al Haramain", name: "Royal Amber", category: "Árabe", gender: "Unissex", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Âmbar, melão, abacaxi, baunilha, almíscar, frutado luxuoso" },
-      { id: 3, brand: "Mawwal Arabia", name: "Malék", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Amadeirado, especiarias árabes, âmbar, sofisticado" },
-      { id: 4, brand: "Al Wataniah", name: "Attar Al Wesal", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Pera, lavanda, hortelã, baunilha, canela, estilo Ultra Male" },
-      { id: 5, brand: "Mawwal Arabia", name: "Basir Dreams", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Fresco amadeirado, cítrico, aromático moderno" },
-      { id: 6, brand: "Calvin Klein", name: "CK IN2U", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Limão, folha de tomate, cacau, vetiver, fresco urbano" },
-      { id: 7, brand: "Nautica", name: "Nautica Blue", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Aquático, abacaxi, bergamota, sândalo, dia a dia" },
-      { id: 8, brand: "Jacques Bogart", name: "Silver Scent Intense", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Flor de laranjeira, uva, fava tonka, oud, balada intenso" },
-      { id: 9, brand: "Armaf", name: "Club de Nuit Intense Man", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 105, totalMl: 105, soldMl: 0, notes: "Limão siciliano, abacaxi, bétula esfumaçada, estilo Aventus" },
-      { id: 10, brand: "Ard Al Zaafaran", name: "Miami Blue", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Fresco marinho, cítrico vibrante, verão" },
-      { id: 11, brand: "Antonio Banderas", name: "The Secret", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Canela, hortelã, couro, maçã, sedutor noturno" },
-      { id: 12, brand: "Dolce & Gabbana", name: "Light Blue", category: "Designer", gender: "Feminino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Limão siciliano, maçã verde, cedro, fresco mediterrâneo" },
-      { id: 13, brand: "Montblanc", name: "Legend", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Lavanda, abacaxi, musgo de carvalho, fava tonka, assinatura" },
-      { id: 14, brand: "Lab 8 Niche", name: "Effervescent", category: "Nicho & Inspirados", gender: "Unissex", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Cítrico efervescente, gengibre, âmbar, alta fixação" },
-      { id: 15, brand: "Lab 8 Niche", name: "Jobs Intense", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Amadeirado intenso, especiarias nobres, elegante" },
-      { id: 16, brand: "Lab 8 Niche", name: "Dom 8 Homme", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Íris, couro, amadeirado sofisticado, assinatura executiva" },
-      { id: 17, brand: "Afnan", name: "9PM", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Maçã, canela, baunilha, fava tonka, doce noturno" },
-      { id: 18, brand: "Nautica", name: "Voyage", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Maçã verde, folhas verdes, lótus, almíscar, fresco limpo" },
-      { id: 19, brand: "Al Wataniah", name: "Sabah", category: "Árabe", gender: "Feminino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Flor de laranjeira, cacau, baunilha, pimenta rosa, envolvente" },
-      { id: 20, brand: "Animale", name: "Animale", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Mel, tabaco, abacaxi, couro, clássico marcante" },
-      { id: 21, brand: "Lattafa", name: "Khamrah", category: "Árabe", gender: "Unissex", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Canela, tâmara, pralinê, baunilha, licoroso gourmand" },
-      { id: 22, brand: "Lattafa", name: "Ameerat Al Arab", category: "Árabe", gender: "Feminino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Uva, morango, almíscar branco, jasmim, floral frutado" },
-      { id: 23, brand: "Lattafa", name: "Asad Elixir", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Especiarias intensas, âmbar resinoso, baunilha escura" },
-      { id: 24, brand: "Lattafa", name: "Yara", category: "Árabe", gender: "Feminino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Orquídea, baunilha cremosa, frutas tropicais, talcado doce" },
-      { id: 25, brand: "Makharten", name: "Makharten", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Amadeirado oriental, especiado quente, presença" },
-      { id: 26, brand: "Envoi", name: "Envoi", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Aromático amadeirado, caramelo suave, vetiver" },
-      { id: 27, brand: "Dolce & Gabbana", name: "The One", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Âmbar, tabaco, gengibre, cardamomo, encontro romântico" },
-      { id: 28, brand: "Dior", name: "Sauvage", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Bergamota da Calábria, ambroxan, pimenta, versátil campeão" },
-      { id: 29, brand: "Dolce & Gabbana", name: "Devotion", category: "Designer", gender: "Feminino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Limão cristalizado, flor de laranjeira, baunilha de Madagascar" },
-      { id: 30, brand: "French Avenue", name: "Liquid Brun", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Canela, baunilha Bourbon, pralinê, cardamomo, estilo Althaïr" },
-      { id: 31, brand: "Bidaya", name: "Bidaya Gris", category: "Árabe", gender: "Unissex", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Chá preto, figo, cardamomo, sândalo, estilo Gris Charnel" },
-      { id: 32, brand: "The Command", name: "The Command", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Amadeirado aromático, especiarias frescas, masculino" },
-      { id: 33, brand: "Noble Vetiver", name: "Noble Vetiver", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Vetiver nobre, pimenta, bergamota, couro fino, clássico" },
-      { id: 34, brand: "Rasasi", name: "Hawas Kobra", category: "Árabe", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Aquático especiado, ameixa, âmbar cinzento, alta projeção" },
-      { id: 35, brand: "Scuderia Ferrari", name: "Ferrari Black", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Maçã vermelha, ameixa, canela, baunilha, clássico versátil" },
-      { id: 36, brand: "Paco Rabanne", name: "1 Million", category: "Designer", gender: "Masculino", bottlePrice: 0, remainingMl: 100, totalMl: 100, soldMl: 0, notes: "Mandarina, canela, couro, âmbar, icônico noturno" }
+      { id: 1, brand: "Lattafa", name: "ASAD", category: "Árabe", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Baunilha, tabaco, pimenta preta, âmbar, especiado quente" },
+      { id: 2, brand: "Al Haramain", name: "Royal Amber", category: "Árabe", gender: "Unissex", bottlePrice: 349.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Âmbar, melão, abacaxi, baunilha, almíscar, frutado luxuoso" },
+      { id: 3, brand: "Mawwal Arabia", name: "Malék", category: "Árabe", gender: "Masculino", bottlePrice: 249.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado, especiarias árabes, âmbar, sofisticado" },
+      { id: 4, brand: "Al Wataniah", name: "Attar Al Wesal", category: "Árabe", gender: "Masculino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Pera, lavanda, hortelã, baunilha, canela, estilo Ultra Male" },
+      { id: 5, brand: "Mawwal Arabia", name: "Basir Dreams", category: "Árabe", gender: "Masculino", bottlePrice: 239.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Fresco amadeirado, cítrico, aromático moderno" },
+      { id: 6, brand: "Calvin Klein", name: "CK IN2U For Him", category: "Designer", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão, folha de tomate, cacau, vetiver, fresco urbano" },
+      { id: 7, brand: "Nautica", name: "Nautica Blue", category: "Designer", gender: "Masculino", bottlePrice: 159.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aquático, abacaxi, bergamota, sândalo, dia a dia" },
+      { id: 8, brand: "Jacques Bogart", name: "Silver Scent Intense", category: "Designer", gender: "Masculino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Flor de laranjeira, uva, fava tonka, oud, balada intenso" },
+      { id: 9, brand: "Armaf", name: "Club de Nuit Intense Man", category: "Árabe", gender: "Masculino", bottlePrice: 279.90, remainingMl: 105, totalMl: 105, soldMl: 0, customPrices: {}, notes: "Limão siciliano, abacaxi, bétula esfumaçada, estilo Aventus" },
+      { id: 10, brand: "Ard Al Zaafaran", name: "Miami Blue", category: "Árabe", gender: "Masculino", bottlePrice: 179.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Fresco marinho, cítrico vibrante, verão" },
+      { id: 11, brand: "Antonio Banderas", name: "The Secret", category: "Designer", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, hortelã, couro, maçã, sedutor noturno" },
+      { id: 12, brand: "Dolce & Gabbana", name: "Light Blue", category: "Designer", gender: "Feminino", bottlePrice: 449.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão siciliano, maçã verde, cedro, fresco mediterrâneo" },
+      { id: 13, brand: "Montblanc", name: "Legend", category: "Designer", gender: "Masculino", bottlePrice: 369.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Lavanda, abacaxi, musgo de carvalho, fava tonka, assinatura" },
+      { id: 14, brand: "Lab 8 Niche", name: "Effervescent", category: "Nicho & Inspirados", gender: "Unissex", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Cítrico efervescente, gengibre, âmbar, alta fixação" },
+      { id: 15, brand: "Lab 8 Niche", name: "Jobs Intense", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado intenso, especiarias nobres, elegante" },
+      { id: 16, brand: "Lab 8 Niche", name: "Dom 8 Homme", category: "Nicho & Inspirados", gender: "Masculino", bottlePrice: 169.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Íris, couro, amadeirado sofisticado, assinatura executiva" },
+      { id: 17, brand: "Afnan", name: "9PM", category: "Árabe", gender: "Masculino", bottlePrice: 259.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã, canela, baunilha, fava tonka, doce noturno" },
+      { id: 18, brand: "Nautica", name: "Nautica Voyage", category: "Designer", gender: "Masculino", bottlePrice: 179.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã verde, folhas verdes, lótus, almíscar, fresco limpo" },
+      { id: 19, brand: "Al Wataniah", name: "Sabah Al Ward", category: "Árabe", gender: "Feminino", bottlePrice: 199.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Flor de laranjeira, cacau, baunilha, pimenta rosa, envolvente" },
+      { id: 20, brand: "Animale", name: "Animale For Men", category: "Designer", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Mel, tabaco, abacaxi, couro, clássico marcante" },
+      { id: 21, brand: "Lattafa", name: "Khamrah", category: "Árabe", gender: "Unissex", bottlePrice: 269.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, tâmara, pralinê, baunilha, licoroso gourmand" },
+      { id: 22, brand: "Lattafa", name: "Ameerat Al Arab", category: "Árabe", gender: "Feminino", bottlePrice: 189.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Uva, morango, almíscar branco, jasmim, floral frutado" },
+      { id: 23, brand: "Lattafa", name: "Asad Elixir", category: "Árabe", gender: "Masculino", bottlePrice: 259.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Especiarias intensas, âmbar resinoso, baunilha escura" },
+      { id: 24, brand: "Lattafa", name: "Yara", category: "Árabe", gender: "Feminino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Orquídea, baunilha cremosa, frutas tropicais, talcado doce" },
+      { id: 25, brand: "Makharten", name: "Makharten", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado oriental, especiado quente, presença" },
+      { id: 26, brand: "Envoi", name: "Envoi", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aromático amadeirado, caramelo suave, vetiver" },
+      { id: 27, brand: "Dolce & Gabbana", name: "The One", category: "Designer", gender: "Masculino", bottlePrice: 489.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Âmbar, tabaco, gengibre, cardamomo, encontro romântico" },
+      { id: 28, brand: "Dior", name: "Sauvage", category: "Designer", gender: "Masculino", bottlePrice: 649.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Bergamota da Calábria, ambroxan, pimenta, versátil campeão" },
+      { id: 29, brand: "Dolce & Gabbana", name: "Devotion", category: "Designer", gender: "Feminino", bottlePrice: 529.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Limão cristalizado, flor de laranjeira, baunilha de Madagascar" },
+      { id: 30, brand: "French Avenue", name: "Liquid Brun", category: "Árabe", gender: "Masculino", bottlePrice: 329.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Canela, baunilha Bourbon, pralinê, cardamomo, estilo Althaïr" },
+      { id: 31, brand: "Bidaya", name: "Bidaya Gris", category: "Árabe", gender: "Unissex", bottlePrice: 239.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Chá preto, figo, cardamomo, sândalo, estilo Gris Charnel" },
+      { id: 32, brand: "The Command", name: "The Command", category: "Árabe", gender: "Masculino", bottlePrice: 219.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Amadeirado aromático, especiarias frescas, masculino" },
+      { id: 33, brand: "Noble Vetiver", name: "Noble Vetiver", category: "Árabe", gender: "Masculino", bottlePrice: 229.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Vetiver nobre, pimenta, bergamota, couro fino, clássico" },
+      { id: 34, brand: "Rasasi", name: "Hawas Kobra", category: "Árabe", gender: "Masculino", bottlePrice: 319.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Aquático especiado, ameixa, âmbar cinzento, alta projeção" },
+      { id: 35, brand: "Scuderia Ferrari", name: "Ferrari Black", category: "Designer", gender: "Masculino", bottlePrice: 199.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Maçã vermelha, ameixa, canela, baunilha, clássico versátil" },
+      { id: 36, brand: "Paco Rabanne", name: "1 Million", category: "Designer", gender: "Masculino", bottlePrice: 469.90, remainingMl: 100, totalMl: 100, soldMl: 0, customPrices: {}, notes: "Mandarina, canela, couro, âmbar, icônico noturno" }
     ];
+    /*__DEFAULT_STATE_END__*/
 
     // =========================================================================
-    // 2. STATE, URL COMPRESSION SYNC (#c=...) & STORAGE
+    // 2. STATE, CLOUD REAL-TIME SYNC (FIREBASE RTDB) & PERMANENT HTML EXPORT
     // =========================================================================
-    const STORAGE_KEY_PERFUMES = 'decants_grife_v5_perfumes';
-    const STORAGE_KEY_CONFIG = 'decants_grife_v5_config';
-    const STORAGE_KEY_CART = 'decants_grife_v5_cart';
+    const STORAGE_KEY_PERFUMES = 'decants_grife_v6_perfumes';
+    const STORAGE_KEY_CONFIG = 'decants_grife_v6_config';
+    const STORAGE_KEY_CART = 'decants_grife_v6_cart';
 
     let perfumes = [];
     let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -1051,9 +1089,163 @@
     let searchQuery = '';
     let isAdminAuthenticated = false;
     let isViewingSharedLink = false;
+    let cloudSyncDebounceTimer = null;
+
+    function normalizeFirebaseRtdbEndpoint(rawUrl) {
+      const cleaned = (rawUrl || '').trim().replace(/\/+$/, '');
+      if (!cleaned) return '';
+      if (cleaned.endsWith('.json')) return cleaned;
+      return `${cleaned}/decants_grife_state.json`;
+    }
+
+    function updateCloudSyncIndicator(statusText, isSuccess = true) {
+      const badge = document.getElementById('cloud-sync-badge');
+      const settingsStatus = document.getElementById('cloud-settings-status');
+      const footerNote = document.getElementById('admin-footer-sync-note');
+
+      if (badge) {
+        if (!statusText) {
+          badge.classList.add('hidden');
+        } else {
+          badge.textContent = statusText;
+          badge.classList.remove('hidden');
+          badge.className = isSuccess
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950/60 border border-emerald-500/40 text-emerald-300'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/60 border border-amber-500/40 text-amber-300';
+        }
+      }
+      if (settingsStatus && statusText) {
+        settingsStatus.textContent = statusText;
+        settingsStatus.className = isSuccess ? 'text-[11px] text-emerald-400 font-medium' : 'text-[11px] text-amber-400 font-medium';
+      }
+      if (footerNote && statusText) {
+        footerNote.innerHTML = isSuccess
+          ? `<i class="fa-solid fa-cloud-check text-emerald-400 mr-1.5"></i>${statusText}`
+          : `<i class="fa-solid fa-circle-info text-champagne mr-1.5"></i>${statusText}`;
+      }
+    }
+
+    function scheduleCloudSync() {
+      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl);
+      if (!endpoint) return;
+      clearTimeout(cloudSyncDebounceTimer);
+      updateCloudSyncIndicator('Sincronizando nuvem...', true);
+      cloudSyncDebounceTimer = setTimeout(() => {
+        pushStateToFirebaseCloud(false);
+      }, 700);
+    }
+
+    async function pushStateToFirebaseCloud(showUserFeedback = false) {
+      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl);
+      if (!endpoint) {
+        if (showUserFeedback) {
+          showToast('Informe a URL do Firebase Realtime Database na Aba 3 antes de sincronizar.', 'error');
+        }
+        return false;
+      }
+
+      const publicConfig = {
+        whatsappNumber: config.whatsappNumber,
+        vipGroupLink: config.vipGroupLink,
+        companyName: config.companyName,
+        cnpj: config.cnpj,
+        pixType: config.pixType,
+        pixKey: config.pixKey,
+        pixHolder: config.pixHolder,
+        firebaseRtdbUrl: config.firebaseRtdbUrl,
+        supplies: config.supplies,
+        multiplier: config.multiplier,
+        minPrice: config.minPrice,
+        roundTo90: config.roundTo90
+      };
+
+      const cloudPayload = {
+        updatedAt: new Date().toISOString(),
+        config: publicConfig,
+        perfumes: perfumes.map(p => ({
+          id: p.id,
+          brand: p.brand,
+          name: p.name,
+          category: p.category,
+          gender: p.gender,
+          bottlePrice: Number(p.bottlePrice) || 0,
+          remainingMl: Number(p.remainingMl) || 0,
+          totalMl: Number(p.totalMl) || 100,
+          soldMl: Number(p.soldMl) || 0,
+          customPrices: p.customPrices || {},
+          notes: p.notes || ''
+        }))
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cloudPayload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        updateCloudSyncIndicator(`Nuvem sincronizada às ${timeStr}`, true);
+        if (showUserFeedback) {
+          showToast('Preços e estoques sincronizados em tempo real na nuvem!');
+        }
+        return true;
+      } catch (err) {
+        updateCloudSyncIndicator('Falha ao gravar na nuvem (verifique regras RTDB)', false);
+        if (showUserFeedback) {
+          showToast('Não foi possível gravar no Firebase RTDB. Verifique a URL e as permissões.', 'error');
+        }
+        return false;
+      }
+    }
+
+    async function fetchStateFromFirebaseCloud() {
+      const endpoint = normalizeFirebaseRtdbEndpoint(config.firebaseRtdbUrl || DEFAULT_CONFIG.firebaseRtdbUrl);
+      if (!endpoint) return false;
+
+      try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return false;
+
+        if (data.config && typeof data.config === 'object') {
+          const preservedPassword = config.adminPassword;
+          config = {
+            ...DEFAULT_CONFIG,
+            ...config,
+            ...data.config,
+            adminPassword: preservedPassword,
+            supplies: { ...DEFAULT_CONFIG.supplies, ...(data.config.supplies || {}) }
+          };
+        }
+
+        if (Array.isArray(data.perfumes) && data.perfumes.length > 0) {
+          perfumes = data.perfumes.map(p => ({
+            ...p,
+            bottlePrice: Number(p.bottlePrice) || 0,
+            remainingMl: Number(p.remainingMl) || 0,
+            totalMl: Math.max(1, Number(p.totalMl) || 100),
+            soldMl: Number(p.soldMl) || 0,
+            customPrices: p.customPrices || {}
+          }));
+        }
+
+        perfumes.forEach(p => ensureValidSelectedVolume(p));
+        syncPublicStoreInfo();
+        renderCatalog();
+        updateCartUI();
+        if (isAdminAuthenticated) {
+          renderAdminTable();
+        }
+        updateCloudSyncIndicator('Sincronizado com nuvem', true);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
 
     function buildCompactSharePayload() {
-      // Compact representation of rules, store info, and all perfume prices/stock
       const compactPerfumes = perfumes.map(p => {
         const entry = [
           p.id,
@@ -1086,6 +1278,7 @@
         pt: config.pixType,
         pk: config.pixKey,
         ph: config.pixHolder,
+        fb: config.firebaseRtdbUrl || '',
         s: FRACTIONS.map(vol => Number(config.supplies?.[vol]) || 0),
         m: Number(config.multiplier) || 2.0,
         mp: Number(config.minPrice) || 0,
@@ -1122,18 +1315,8 @@
       return `${baseUrl}#c=${compressed}`;
     }
 
-    function syncUrlHashWithCurrentState() {
-      try {
-        const compressed = buildCompactSharePayload();
-        window.history.replaceState(null, '', `#c=${compressed}`);
-      } catch (e) {
-        // Ignore history restriction in sandboxed environments
-      }
-    }
-
     function copyShareableCatalogUrl() {
       const shareUrl = buildShareableCatalogUrl();
-      syncUrlHashWithCurrentState();
 
       const tempInput = document.createElement('textarea');
       tempInput.value = shareUrl;
@@ -1143,7 +1326,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('Link da vitrine com preços e estoque copiado! Envie aos clientes.');
+        showToast('Link direto com preços e estoques copiado!');
       } catch (err) {
         showToast('Não foi possível copiar o link automaticamente.', 'error');
       }
@@ -1152,10 +1335,8 @@
 
     function downloadPermanentIndexHtml() {
       try {
-        // Clone current live DOM cleanly so we can serialize the exact standalone HTML
         const docClone = document.documentElement.cloneNode(true);
 
-        // Ensure modals/drawers are closed in the exported HTML
         ['cart-drawer-backdrop', 'pix-modal', 'admin-login-modal', 'replenish-modal', 'admin-modal', 'empty-state', 'floating-cart-btn'].forEach(id => {
           const el = docClone.querySelector(`#${id}`);
           if (el) el.classList.add('hidden');
@@ -1163,13 +1344,11 @@
         const drawerEl = docClone.querySelector('#cart-drawer');
         if (drawerEl) drawerEl.classList.add('translate-x-full');
 
-        // Clear rendered dynamic containers so DOMContentLoaded hydrates cleanly
         const gridEl = docClone.querySelector('#perfumes-grid');
         if (gridEl) gridEl.innerHTML = '';
         const toastEl = docClone.querySelector('#toast-container');
         if (toastEl) toastEl.innerHTML = '';
 
-        // Prepare clean config & perfumes without exposing any custom password change unless kept
         const exportConfig = JSON.parse(JSON.stringify(config));
         const exportPerfumes = perfumes.map(p => ({
           id: p.id,
@@ -1185,17 +1364,22 @@
           notes: p.notes || ''
         }));
 
+        const replacementBlock =
+          `/*__DEFAULT_STATE_START__*/\n` +
+          `    const DEFAULT_CONFIG = ${JSON.stringify(exportConfig, null, 2)};\n\n` +
+          `    const DEFAULT_PERFUMES = ${JSON.stringify(exportPerfumes, null, 2)};\n` +
+          `    /*__DEFAULT_STATE_END__*/`;
+
         let htmlOutput = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const markerRegex = /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//;
 
-        htmlOutput = htmlOutput.replace(
-          /const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/,
-          `const DEFAULT_CONFIG = ${JSON.stringify(exportConfig, null, 2)};`
-        );
-
-        htmlOutput = htmlOutput.replace(
-          /const DEFAULT_PERFUMES = \[[\s\S]*?\n    \];/,
-          `const DEFAULT_PERFUMES = ${JSON.stringify(exportPerfumes, null, 2)};`
-        );
+        if (markerRegex.test(htmlOutput)) {
+          htmlOutput = htmlOutput.replace(markerRegex, replacementBlock);
+        } else {
+          htmlOutput = htmlOutput
+            .replace(/const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/, `const DEFAULT_CONFIG = ${JSON.stringify(exportConfig, null, 2)};`)
+            .replace(/const DEFAULT_PERFUMES = \[[\s\S]*?\n    \];/, `const DEFAULT_PERFUMES = ${JSON.stringify(exportPerfumes, null, 2)};`);
+        }
 
         const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -1205,7 +1389,7 @@
         a.click();
         URL.revokeObjectURL(url);
 
-        showToast('Arquivo <strong>index.html</strong> atualizado baixado! Substitua-o na hospedagem.');
+        showToast('Arquivo <strong>index.html</strong> gerado com todos os valores fixos no código! Basta subir na hospedagem.');
       } catch (err) {
         showToast('Erro ao gerar o arquivo index.html.', 'error');
       }
@@ -1221,6 +1405,7 @@
       if (sharedData.pt) config.pixType = sharedData.pt;
       if (sharedData.pk) config.pixKey = sharedData.pk;
       if (sharedData.ph) config.pixHolder = sharedData.ph;
+      if (typeof sharedData.fb === 'string') config.firebaseRtdbUrl = sharedData.fb;
 
       if (Array.isArray(sharedData.s) && sharedData.s.length === FRACTIONS.length) {
         FRACTIONS.forEach((vol, idx) => {
@@ -1273,7 +1458,6 @@
     }
 
     function loadState() {
-      // 1. Check if URL contains compressed shared catalog (#c=...)
       const hash = window.location.hash || '';
       const matchHash = hash.match(/#c=([^&]+)/);
       let loadedFromHash = false;
@@ -1287,7 +1471,6 @@
         }
       }
 
-      // 2. If not opened via shared link, load from Admin localStorage or embedded DEFAULT_PERFUMES
       if (!loadedFromHash) {
         try {
           const savedPerfumes = localStorage.getItem(STORAGE_KEY_PERFUMES);
@@ -1309,7 +1492,6 @@
           config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         }
       } else {
-        // Preserve admin's saved password in localStorage without overwriting admin's local catalog
         try {
           const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
           if (savedConfig) {
@@ -1321,7 +1503,6 @@
         } catch (e) {}
       }
 
-      // 3. Load visitor's local cart
       try {
         const savedCart = localStorage.getItem(STORAGE_KEY_CART);
         cart = savedCart ? JSON.parse(savedCart) : [];
@@ -1399,7 +1580,15 @@
     function savePerfumesToStorage() {
       localStorage.setItem(STORAGE_KEY_PERFUMES, JSON.stringify(perfumes));
       if (isAdminAuthenticated) {
-        syncUrlHashWithCurrentState();
+        scheduleCloudSync();
+      }
+    }
+
+    function saveConfigToStorage() {
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
+      syncPublicStoreInfo();
+      if (isAdminAuthenticated) {
+        scheduleCloudSync();
       }
     }
 
@@ -2039,7 +2228,6 @@
 
       if (entered === expected) {
         isAdminAuthenticated = true;
-        // If admin opened a shared link, prioritize their own saved localStorage catalog if present
         if (isViewingSharedLink) {
           try {
             const savedPerfumes = localStorage.getItem(STORAGE_KEY_PERFUMES);
@@ -2058,7 +2246,6 @@
             renderCatalog();
           } catch (e) {}
         }
-        syncUrlHashWithCurrentState();
         updateLockIcons(true);
         closeLoginModal();
         openAdminModal();
@@ -2583,7 +2770,28 @@
       document.getElementById('admin-pix-holder').value = config.pixHolder || 'Decants Grife';
       document.getElementById('admin-whatsapp-number').value = config.whatsappNumber || '';
       document.getElementById('admin-vip-link').value = config.vipGroupLink || DEFAULT_CONFIG.vipGroupLink;
+      document.getElementById('admin-firebase-url').value = config.firebaseRtdbUrl || '';
       document.getElementById('admin-new-password').value = '';
+    }
+
+    function saveStoreSettings() {
+      config.companyName = document.getElementById('admin-company-name').value.trim() || DEFAULT_CONFIG.companyName;
+      config.cnpj = document.getElementById('admin-cnpj').value.trim() || DEFAULT_CONFIG.cnpj;
+      config.pixType = document.getElementById('admin-pix-type').value;
+      config.pixKey = document.getElementById('admin-pix-key').value.trim() || DEFAULT_CONFIG.pixKey;
+      config.pixHolder = document.getElementById('admin-pix-holder').value.trim() || DEFAULT_CONFIG.pixHolder;
+      config.whatsappNumber = document.getElementById('admin-whatsapp-number').value.trim() || DEFAULT_CONFIG.whatsappNumber;
+      config.vipGroupLink = document.getElementById('admin-vip-link').value.trim() || DEFAULT_CONFIG.vipGroupLink;
+      config.firebaseRtdbUrl = document.getElementById('admin-firebase-url').value.trim();
+
+      const newPass = document.getElementById('admin-new-password').value.trim();
+      if (newPass.length >= 4) {
+        config.adminPassword = newPass;
+      }
+
+      saveConfigToStorage();
+      document.getElementById('admin-new-password').value = '';
+      showToast('Configurações de CNPJ, PIX, WhatsApp e Nuvem salvas!');
     }
 
     function saveStoreSettings() {
@@ -2675,6 +2883,11 @@
       setCategoryFilter('Todos');
       setGenderFilter('Todos');
       updateCartUI();
+
+      // Pull live state from Firebase Realtime Database if configured
+      if (!isViewingSharedLink && (config.firebaseRtdbUrl || DEFAULT_CONFIG.firebaseRtdbUrl)) {
+        fetchStateFromFirebaseCloud();
+      }
 
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
